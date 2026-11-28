@@ -16,7 +16,8 @@ import json, re, html, pathlib, datetime
 R = pathlib.Path(__file__).resolve().parent.parent
 D = json.loads((R / "data/site.json").read_text(encoding="utf-8"))
 C, P = D["config"], D["projets"]
-BASE = C["baseUrl"].rstrip("/") + "/"
+import os
+BASE = os.environ.get("CEA_BASE", C["baseUrl"]).rstrip("/") + "/"  # CEA_BASE : adresse du déploiement (ex. one.com)
 e = lambda s: html.escape(str(s), quote=True)
 
 def eur(n):
@@ -206,8 +207,25 @@ entetes = [{"key": "Content-Security-Policy", "value": csp},
            {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
            {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()"},
            {"key": "X-Frame-Options", "value": "DENY"}]
-(R / "vercel.json").write_text(json.dumps({"cleanUrls": False, "headers": [
-    {"source": "/(.*)", "headers": entetes},
-    {"source": "/api/(.*)", "headers": [{"key": "Cache-Control", "value": "no-store"}]}]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+chemin = "/" + BASE.split("/", 3)[3] if BASE.count("/") > 3 else "/"
+lignes = "\n".join(f'  Header always set {h["key"]} "{h["value"]}"' for h in entetes)
+(R / ".htaccess").write_text(f"""# Généré par outils/build.py — hébergement Apache (one.com)
+ErrorDocument 404 {chemin}404.html
+Options -Indexes
+<IfModule mod_headers.c>
+{lignes}
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{{HTTPS}} off
+  RewriteRule ^ https://%{{HTTP_HOST}}%{{REQUEST_URI}} [L,R=301]
+  # Dossiers internes : jamais servis
+  RewriteRule ^(outils|prive)(/|$) - [F,L]
+  RewriteRule ^api/commun\\.php$ - [F,L]
+</IfModule>
+<FilesMatch "\\.(py|md)$">
+  Require all denied
+</FilesMatch>
+""", encoding="utf-8")
 
 print("Construit :", len(PAGES), "pages,", len(P), "pages projet, sitemap", len(urls), "URL, DEMO =", C["DEMO"])

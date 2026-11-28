@@ -132,7 +132,7 @@
     var hebergeurPaiement = !/github\.io$/.test(location.hostname) && location.protocol==="https:";
     if(C.paiementEnLigne && hebergeurPaiement && !horsLigne){
       var btn=$("#payer"), err=$("#err3"); btn.disabled=true; btn.textContent="Redirection vers le paiement…"; err.textContent="";
-      fetch("/api/creer-paiement",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(don)})
+      fetch("api/creer-paiement.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(don)})
         .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
         .then(function(x){ if(x.ok&&x.j.checkoutUrl&&/^https:\/\/[a-z0-9.-]*sumup\.com\//.test(x.j.checkoutUrl)){location.href=x.j.checkoutUrl;} else {throw new Error(x.j.erreur||"");} })
         .catch(function(e){ btn.disabled=false; btn.textContent="Donner"; err.textContent=(e&&e.message)||"Le paiement n'a pas pu démarrer. Réessayez ou faites un virement."; });
