@@ -129,7 +129,8 @@
       prenom:$("[name=prenom]").value.trim(),nom:$("[name=nom]").value.trim(),email:$("[name=email]").value.trim(),
       dedicace:$("[name=dedicace]").value.trim(),attestation:C.agrementFiscal&&$("#attestation").checked,news:$("[name=news]").checked,anonyme:$("[name=anonyme]").checked};
     var horsLigne = don.frequence==="mensuel" || don.moyen==="banktransfer";
-    if(C.paiementEnLigne && !horsLigne){
+    var hebergeurPaiement = !/github\.io$/.test(location.hostname) && location.protocol==="https:";
+    if(C.paiementEnLigne && hebergeurPaiement && !horsLigne){
       var btn=$("#payer"), err=$("#err3"); btn.disabled=true; btn.textContent="Redirection vers le paiement…"; err.textContent="";
       fetch("/api/creer-paiement",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(don)})
         .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
