@@ -293,3 +293,13 @@ legend{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.2rem);margin-bott
 .hadith{margin:0;align-self:center;background:var(--sable);border-left:6px solid var(--rouge-action);border-radius:0 var(--rayon) var(--rayon) 0;padding:clamp(1.4rem,3vw,2.2rem)}
 .hadith p{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.45;margin-bottom:1rem}
 .hadith footer{color:var(--pierre);font-size:.95rem}
+
+/* Ordre permanent */
+.ordre{margin:1rem 0 1.4rem;background:var(--sable);border-radius:12px;padding:.6rem 1.1rem}
+.ordre div{display:grid;grid-template-columns:9rem 1fr;gap:.2rem 1rem;padding:.6rem 0;border-bottom:1px dashed #b9b0a5;align-items:center}
+.ordre div:last-child{border-bottom:0}
+.ordre dt{color:var(--pierre);font-size:.95rem}
+.ordre dd{margin:0;font-weight:700;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.btn-copier{font:700 .85rem var(--texte);border:2px solid var(--noir);border-radius:999px;background:var(--blanc);padding:.25rem .7rem;cursor:pointer}
+.btn-copier:hover{background:var(--noir);color:var(--blanc)}
+@media (max-width:520px){.ordre div{grid-template-columns:1fr}}

@@ -5,11 +5,9 @@
   var $=function(s){return document.querySelector(s);}, val=function(n){var e=f.querySelector("[name="+n+"]:checked")||f.querySelector("[name="+n+"]");return e?e.value:"";};
   var TYPES={"sadaqa":"Sadaqa","zakat":"Zakat al-maal","sadaqa-jariya":"Sadaqa jariya","parrainage":"Parrainage d'orphelin","zakat-fitr":"Zakat al-fitr"};
   var MOYENS=[
-    {id:"bancontact",t:"Bancontact",s:"Avec votre carte ou l'app de votre banque.",mensuel:true},
-    {id:"bancontact-pay",t:"Bancontact Pay",s:"Scannez un QR code avec l'app Bancontact Pay ou votre app bancaire.",mensuel:false},
-    {id:"wero",t:"Wero",s:"Paiement instantané depuis votre app bancaire.",mensuel:false},
-    {id:"creditcard",t:"Carte Visa ou Mastercard",s:"Apple Pay et Google Pay proposés sur les appareils compatibles.",mensuel:true},
-    {id:"banktransfer",t:"Virement bancaire",s:"Avec le QR code ou les coordonnées du compte.",mensuel:false}
+    {id:"bancontact",t:"Bancontact",s:"Avec votre carte Bancontact ou l'app de votre banque, sur la page sécurisée de SumUp."},
+    {id:"carte",t:"Carte Visa ou Mastercard",s:"Apple Pay et Google Pay proposés sur les appareils compatibles."},
+    {id:"banktransfer",t:"Virement bancaire",s:"Avec le QR code ou les coordonnées du compte. Sans frais."}
   ];
 
   /* Projets dans la liste */
@@ -61,9 +59,18 @@
   }
 
   function dessinerMoyens(mens){
+    /* Don mensuel : ordre permanent créé par le donateur dans sa banque (gratuit, sans prestataire) */
+    $("#bloc-moyens").hidden=mens; $("#info-ordre").hidden=!mens;
+    $("#payer").textContent=mens?"J'ai noté les instructions":"Donner";
+    if(mens){
+      var t=val("type"), p=projet(), m=montant();
+      $("#ordre-montant").textContent=m?eur(m,m%1?2:0):"le montant choisi";
+      $("#ordre-com").textContent=(t==="parrainage"?"Parrainage orphelin":TYPES[t]+" mensuelle – "+p.titre).slice(0,60)+" – "+($("[name=nom]").value.trim()||"votre nom");
+      $("#info-virement").hidden=true; return;
+    }
     var cur=val("moyen");
-    $("#moyens").innerHTML=MOYENS.filter(function(m){return !mens||m.mensuel;}).map(function(m){
-      return '<label class="choix"><input type="radio" name="moyen" value="'+m.id+'"'+(m.id===cur?" checked":"")+'><span><span class="titre">'+m.t+'</span><span class="sous">'+m.s+(mens&&m.id==="bancontact"?" Les mois suivants : domiciliation SEPA automatique.":"")+'</span></span></label>';
+    $("#moyens").innerHTML=MOYENS.map(function(m){
+      return '<label class="choix"><input type="radio" name="moyen" value="'+m.id+'"'+(m.id===cur?" checked":"")+'><span><span class="titre">'+m.t+'</span><span class="sous">'+m.s+'</span></span></label>';
     }).join("");
     if(!f.querySelector("[name=moyen]:checked")) f.querySelector("[name=moyen]").checked=true;
     $("#info-virement").hidden=val("moyen")!=="banktransfer";
@@ -121,21 +128,33 @@
     var don={type:val("type"),projet:sel.value,frequence:val("frequence"),montant:montant(),moyen:val("moyen"),
       prenom:$("[name=prenom]").value.trim(),nom:$("[name=nom]").value.trim(),email:$("[name=email]").value.trim(),
       dedicace:$("[name=dedicace]").value.trim(),attestation:C.agrementFiscal&&$("#attestation").checked,news:$("[name=news]").checked,anonyme:$("[name=anonyme]").checked};
-    if(C.paiementEnLigne){
+    var horsLigne = don.frequence==="mensuel" || don.moyen==="banktransfer";
+    if(C.paiementEnLigne && !horsLigne){
       var btn=$("#payer"), err=$("#err3"); btn.disabled=true; btn.textContent="Redirection vers le paiement…"; err.textContent="";
       fetch("/api/creer-paiement",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(don)})
         .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
-        .then(function(x){ if(x.ok&&x.j.checkoutUrl&&/^https:\/\/[a-z0-9.-]*mollie\.com\//.test(x.j.checkoutUrl)){location.href=x.j.checkoutUrl;} else {throw new Error(x.j.erreur||"");} })
+        .then(function(x){ if(x.ok&&x.j.checkoutUrl&&/^https:\/\/[a-z0-9.-]*sumup\.com\//.test(x.j.checkoutUrl)){location.href=x.j.checkoutUrl;} else {throw new Error(x.j.erreur||"");} })
         .catch(function(e){ btn.disabled=false; btn.textContent="Donner"; err.textContent=(e&&e.message)||"Le paiement n'a pas pu démarrer. Réessayez ou faites un virement."; });
       return;
     }
-    // DÉMO
+    // Virement, ordre permanent, ou démonstration
     $("#merci-prenom").textContent=don.prenom;
+    if(don.frequence==="mensuel"){
+      $("#merci-texte").textContent="Votre ordre permanent de "+eur(don.montant,don.montant%1?2:0)+" par mois vers BE62 9502 3442 2861, communication « "+$("#ordre-com").textContent+" », fera toute la différence. Vous pouvez le modifier ou l'arrêter à tout moment depuis votre banque.";
+      f.querySelectorAll(".etape").forEach(function(s){s.hidden=s.dataset.etape!=="4";}); document.querySelector(".progression").hidden=true;
+      var c0=$("#confirmation"); window.scrollTo({top:0,behavior:"smooth"}); c0.focus({preventScroll:true}); return;
+    }
     $("#merci-texte").textContent="Nous avons bien reçu votre "+TYPES[don.type].toLowerCase()+" de "+eur(don.montant,don.montant%1?2:0)+(don.frequence==="mensuel"?" par mois":"")+" pour « "+(don.type==="zakat-fitr"?"la distribution de l'Aïd":projetParId(don.projet).titre)+" »"+(don.dedicace?", au nom de "+don.dedicace:"")+". Un reçu vous sera envoyé à "+don.email+".";
     f.querySelectorAll(".etape").forEach(function(s){s.hidden=s.dataset.etape!=="4";});
     document.querySelector(".progression").hidden=true;
     var c=$("#confirmation"); window.scrollTo({top:0,behavior:"smooth"}); c.focus({preventScroll:true});
   }
 
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-copier]"); if(!b) return;
+    var v=b.dataset.copier==="com"?$("#ordre-com").textContent:"BE62950234422861";
+    var ok=function(){b.textContent="Copié";setTimeout(function(){b.textContent="Copier";},1800);};
+    if(navigator.clipboard) navigator.clipboard.writeText(v).then(ok,function(){});
+  });
   dessinerMontants(); maj();
 })();

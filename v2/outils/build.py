@@ -155,7 +155,7 @@ for p in P:
     montants = "".join(f'<label><input type="radio" name="montant" value="{v}"{" checked" if v == p["impacts"][1][0] else ""}>{v} €</label>' for v in vals)
     titre = f'{p["titre"]} | Cœur en Action'
     if len(titre) > 60: titre = p["titre"]
-    desc = f'{p["resume"]} Lieu : {p["lieu"]}. Soutenez ce projet par Bancontact, carte, Wero ou virement.'[:160]
+    desc = f'{p["resume"]} Lieu : {p["lieu"]}. Soutenez ce projet par Bancontact, carte ou virement.'[:160]
     fil = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Nos projets", "item": BASE + "projets.html"},
         {"@type": "ListItem", "position": 2, "name": p["titre"], "item": BASE + f'projet-{p["id"]}.html'}]}
@@ -181,7 +181,7 @@ urls = [""] + [f for f in PAGES if f != "index.html"] + [f'projet-{p["id"]}.html
                               + ("# Moteurs de recherche et assistants IA (ChatGPT, Perplexity, Claude, Google, Bing) : bienvenus\nUser-agent: *\nAllow: /\n")
                               + f"\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 (R / "llms.txt").write_text(f"# {C['nom']}\n\n> Association humanitaire bruxelloise (ASBL) : eau potable, colis alimentaires, écoles, soins et aide aux sans-abris, "
-                            "en Belgique et à l'international. Dons en ligne (Bancontact, Wero, carte, virement), zakat, sadaqa et sadaqa jariya.\n\n"
+                            "en Belgique et à l'international. Dons en ligne (Bancontact, carte, virement, ordre permanent), zakat, sadaqa et sadaqa jariya.\n\n"
                             "## Pages principales\n\n"
                             + "".join(f"- [{t}]({BASE}{h}): {d}\n" for h, t, d in [
                                 ("projets.html", "Nos projets", "tous les projets et l'avancement des collectes"),

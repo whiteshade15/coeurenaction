@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faire un don — Cœur en Action ASBL</title>
-<meta name="description" content="Faites un don sécurisé à Cœur en Action : Bancontact, Bancontact Pay, Wero, carte, Apple Pay ou virement. Sadaqa, zakat, sadaqa jariya, don unique ou mensuel.">
+<meta name="description" content="Faites un don sécurisé à Cœur en Action : Bancontact, carte, Apple Pay, Google Pay ou virement. Sadaqa, zakat, sadaqa jariya, parrainage, don unique ou mensuel.">
 <link rel="icon" href="assets/favicon.png">
 <meta name="theme-color" content="#F3162D">
 <!--TETE-->
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="fr_BE">
 <meta property="og:url" content="https://whiteshade15.github.io/coeurenaction/v2/don.html">
 <meta property="og:title" content="Faire un don — Cœur en Action ASBL">
-<meta property="og:description" content="Faites un don sécurisé à Cœur en Action : Bancontact, Bancontact Pay, Wero, carte, Apple Pay ou virement. Sadaqa, zakat, sadaqa jariya, don unique ou mensuel.">
+<meta property="og:description" content="Faites un don sécurisé à Cœur en Action : Bancontact, carte, Apple Pay, Google Pay ou virement. Sadaqa, zakat, sadaqa jariya, parrainage, don unique ou mensuel.">
 <meta property="og:image" content="https://whiteshade15.github.io/coeurenaction/v2/assets/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -114,17 +114,28 @@
 
       <!-- Étape 3 -->
       <section class="etape" data-etape="3" aria-labelledby="e3" hidden>
-        <fieldset>
+        <fieldset id="bloc-moyens">
           <legend id="e3">Moyen de paiement</legend>
           <div class="choix-liste" id="moyens"></div>
         </fieldset>
+        <div id="info-ordre" hidden>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:.8rem">Votre don mensuel par ordre permanent</h2>
+          <p>Créez-le une seule fois dans l'application de votre banque (menu « Ordres permanents »). C'est gratuit, et vous pouvez le modifier ou l'arrêter à tout moment.</p>
+          <dl class="ordre">
+            <div><dt>Bénéficiaire</dt><dd>Cœur en Action ASBL</dd></div>
+            <div><dt>Compte</dt><dd>BE62 9502 3442 2861 <button type="button" class="btn-copier" data-copier="iban">Copier</button></dd></div>
+            <div><dt>Montant</dt><dd><span id="ordre-montant"></span> par mois</dd></div>
+            <div><dt>Communication</dt><dd><span id="ordre-com"></span> <button type="button" class="btn-copier" data-copier="com">Copier</button></dd></div>
+            <div><dt>Fréquence</dt><dd>Mensuelle, à la date de votre choix</dd></div>
+          </dl>
+        </div>
         <div id="info-virement" hidden>
           <div class="qr-pay"><img src="assets/qr-virement.svg" alt="Code QR de virement vers le compte de Cœur en Action"><p>Scannez avec l'app de votre banque, ou faites un virement vers <strong>BE62 9502 3442 2861</strong> (Beobank, BIC CTBKBEBX), communication « <span id="com-virement">Don</span> ».</p></div>
         </div>
         <label class="case"><input type="checkbox" name="cgv" id="cgv"><span>J'accepte que mes données servent à traiter mon don, comme expliqué dans la <a class="lien" href="a-propos.html#confidentialite">politique de confidentialité</a>.</span></label>
         <p class="erreur" id="err3" role="alert"></p>
         <div class="navigation-etapes"><button class="btn" type="button" data-suivant="2">Retour</button><button class="btn btn-don" type="submit" id="payer">Donner</button></div>
-        <p class="securite">Paiement sécurisé par notre prestataire de paiement agréé. Vos données bancaires ne passent jamais par notre site.</p>
+        <p class="securite">Paiement par carte et Bancontact sécurisé par SumUp, prestataire de paiement agréé. Vos données bancaires ne passent jamais par notre site.</p>
       </section>
 
       <!-- Confirmation -->
