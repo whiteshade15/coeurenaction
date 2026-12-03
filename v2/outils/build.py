@@ -138,7 +138,12 @@ for f, page in PAGES.items():
             f'<span class="video-play" aria-hidden="true"></span>'
             f'<span class="video-legende">{e(v["pays"])} · {v["duree"]//60}:{v["duree"]%60:02d}</span></button>'
             for k, v in enumerate(C["videos"]))
-        doc = re.sub(r'(<div class="rail" id="rail"[^>]*>).*?(</div>)', lambda m: m.group(1) + rail + m.group(2), doc, count=1, flags=re.S)
+        section = "" if not C["videos"] else (
+            '\n  <section class="bloc fond-noir" aria-labelledby="titre-videos">\n    <div class="cadre">\n      <div class="tete-bloc">\n'
+            '        <div><h2 id="titre-videos">Sur le terrain, en vidéo</h2><p class="discret" style="margin-top:.6rem">Nos campagnes, filmées par nos bénévoles.</p></div>\n'
+            '        <div class="fleches"><button type="button" data-rail="-1" aria-label="Vidéos précédentes">‹</button><button type="button" data-rail="1" aria-label="Vidéos suivantes">›</button></div>\n'
+            '      </div>\n      <div class="rail" id="rail" tabindex="0" aria-label="Vidéos des campagnes, faites défiler horizontalement">' + rail + '</div>\n    </div>\n  </section>\n  ')
+        doc = remplacer(doc, "<!--VIDEOS-->", "<!--/VIDEOS-->", "<!--VIDEOS-->" + section + "<!--/VIDEOS-->")  # vide si aucune vidéo dans site.json
     if f == "projets.html":
         doc = re.sub(r'(<div class="grille-projets" id="liste" aria-live="polite">).*?(</div>\s*</main>)', lambda m: m.group(1) + "".join(carte(p, "h2") for p in P) + m.group(2), doc, flags=re.S)
     (R / f).write_text(doc, encoding="utf-8")
@@ -199,7 +204,7 @@ for page in R.glob("*.html"):
     for m in re.finditer(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>(.*?)</script>", page.read_text(encoding="utf-8"), re.S):
         hashes.add("'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode() + "'")
 csp = ("default-src 'self'; script-src 'self' " + " ".join(sorted(hashes)) + "; style-src 'self' 'unsafe-inline'; "
-       "img-src 'self' data:; font-src 'self'; frame-src https://player.vimeo.com; connect-src 'self'; "
+       "img-src 'self' data:; font-src 'self'; " + ("frame-src https://player.vimeo.com; " if C["videos"] else "") + "connect-src 'self'; "
        "form-action 'self' mailto:; base-uri 'self' " + BASE.split('/')[0] + '//' + BASE.split('/')[2] + "; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests")
 entetes = [{"key": "Content-Security-Policy", "value": csp},
            {"key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload"},
