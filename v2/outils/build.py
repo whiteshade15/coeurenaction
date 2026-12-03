@@ -133,7 +133,7 @@ for f, page in PAGES.items():
         doc = re.sub(r'(<div class="grille-projets" id="projets-accueil">).*?(</div>\s*<p style="margin-top:2rem">)', lambda m: m.group(1) + cartes + m.group(2), doc, flags=re.S)
     if f == "index.html":
         rail = "".join(
-            f'<button type="button" class="video" data-video="{v["id"]}" aria-label="Lire la vidéo {k+1} sur {len(C["videos"])} : action au {v["pays"]}, {v["duree"]//60} min {v["duree"]%60:02d} s">'
+            f'<button type="button" class="video" data-video="{v["id"]}" aria-label="Lire la vidéo {k+1} sur {len(C["videos"])} : {e(v["pays"])}, {v["duree"]//60} min {v["duree"]%60:02d} s">'
             f'<img src="{v["apercu"]}" alt="" loading="lazy" width="300" height="533">'
             f'<span class="video-play" aria-hidden="true"></span>'
             f'<span class="video-legende">{e(v["pays"])} · {v["duree"]//60}:{v["duree"]%60:02d}</span></button>'
@@ -144,6 +144,13 @@ for f, page in PAGES.items():
             '        <div class="fleches"><button type="button" data-rail="-1" aria-label="Vidéos précédentes">‹</button><button type="button" data-rail="1" aria-label="Vidéos suivantes">›</button></div>\n'
             '      </div>\n      <div class="rail" id="rail" tabindex="0" aria-label="Vidéos des campagnes, faites défiler horizontalement">' + rail + '</div>\n    </div>\n  </section>\n  ')
         doc = remplacer(doc, "<!--VIDEOS-->", "<!--/VIDEOS-->", "<!--VIDEOS-->" + section + "<!--/VIDEOS-->")  # vide si aucune vidéo dans site.json
+    if f == "parrainage.html":
+        m, fam = C.get("parrainageMensuel"), C.get("parrainageFamille")
+        doc = remplacer(doc, "<!--FAMILLE-->", "<!--/FAMILLE-->", "<!--FAMILLE-->" + (f"Pour une famille entière : <strong>{fam} € par mois</strong>." if fam else "") + "<!--/FAMILLE-->")
+        lien = "don.html?type=parrainage&amp;projet=orphelins&amp;frequence=mensuel"
+        boutons = f'<a class="btn btn-don" href="{lien}' + (f'&amp;montant={m}">Parrainer un orphelin ({m} €/mois)</a>' if m else '">Parrainer un orphelin</a>')
+        if fam: boutons += f'<a class="btn btn-don" href="{lien}&amp;montant={fam}">Parrainer une famille ({fam} €/mois)</a>'
+        doc = remplacer(doc, "<!--BOUTONS-PARRAINAGE-->", "<!--/BOUTONS-PARRAINAGE-->", "<!--BOUTONS-PARRAINAGE-->" + boutons + "<!--/BOUTONS-PARRAINAGE-->")
     if f == "projets.html":
         doc = re.sub(r'(<div class="grille-projets" id="liste" aria-live="polite">).*?(</div>\s*</main>)', lambda m: m.group(1) + "".join(carte(p, "h2") for p in P) + m.group(2), doc, flags=re.S)
     (R / f).write_text(doc, encoding="utf-8")
@@ -165,7 +172,14 @@ for p in P:
     fil = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Nos projets", "item": BASE + "projets.html"},
         {"@type": "ListItem", "position": 2, "name": p["titre"], "item": BASE + f'projet-{p["id"]}.html'}]}
-    doc = (modele.replace("{{TITRE_PAGE}}", e(titre)).replace("{{DESC}}", e(desc))
+    def media(m):
+        if m["type"] == "photo":
+            return f'<figure><img src="assets/{m["src"]}" alt="{e(m["alt"])}" loading="lazy"></figure>'
+        return (f'<figure><video controls preload="none" playsinline poster="assets/{m["apercu"]}" src="assets/{m["src"]}"></video>'
+                f'<figcaption>{e(m["legende"])}</figcaption></figure>')
+    galerie = (f'<h2 style="font-size:2.2rem;margin:2rem 0 1rem">Sur le terrain</h2><div class="galerie">{"".join(media(m) for m in p["galerie"])}</div>'
+               if p.get("galerie") else "")
+    doc = (modele.replace("{{TITRE_PAGE}}", e(titre)).replace("{{GALERIE}}", galerie).replace("Photos et vidéos de la réalisation seront publiées ici dès que le projet est terminé. Les donateurs les reçoivent par e-mail. " if p.get("galerie") else "\0", "").replace("{{DESC}}", e(desc))
            .replace("{{TETE}}", tete(f'projet-{p["id"]}.html', titre, desc, schemas=[{"@id": BASE + "#asbl", "@type": "NGO", "name": C["nom"]}, fil]))
            .replace("{{ENTETE}}", entete("projets")).replace("{{PIED}}", pied())
            .replace("{{ID}}", p["id"]).replace("{{TITRE}}", e(p["titre"])).replace("{{LIEU}}", e(p["lieu"]))

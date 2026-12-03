@@ -77,7 +77,13 @@
     if(!rail) return;
     rail.addEventListener("click",function(ev){
       var btn=ev.target.closest(".video[data-video]"); if(!btn) return;
-      var id=btn.dataset.video, f=document.createElement("iframe");
+      var id=btn.dataset.video, f;
+      if(/\.mp4$/.test(id)){
+        f=document.createElement("video"); f.src=id; f.controls=true; f.autoplay=true; f.playsInline=true;
+        f.setAttribute("aria-label",btn.getAttribute("aria-label").replace("Lire la vidéo","Vidéo"));
+        var v=document.createElement("div"); v.className="video lecture"; v.appendChild(f); btn.replaceWith(v); f.focus(); return;
+      }
+      f=document.createElement("iframe");
       f.src="https://player.vimeo.com/video/"+id+(id.indexOf("?")>-1?"&":"?")+"autoplay=1&dnt=1&title=0&byline=0&portrait=0";
       f.title=btn.getAttribute("aria-label").replace("Lire la vidéo","Vidéo");
       f.allow="autoplay; fullscreen; picture-in-picture"; f.setAttribute("allowfullscreen","");

@@ -21,12 +21,62 @@
       "instagram": "https://www.instagram.com/coeur_en_action_asbl",
       "tiktok": "https://www.tiktok.com/@coeurenaction_asbl"
     },
-    "videos": [],
+    "videos": [
+      {
+        "id": "assets/videos/sans-abris-bruxelles-maraude.mp4",
+        "pays": "Bruxelles",
+        "duree": 60,
+        "apercu": "assets/videos/sans-abris-bruxelles-maraude.jpg"
+      },
+      {
+        "id": "assets/videos/puits-togo-ecole.mp4",
+        "pays": "Togo",
+        "duree": 60,
+        "apercu": "assets/videos/puits-togo-ecole.jpg"
+      },
+      {
+        "id": "assets/videos/puits-benin-inauguration.mp4",
+        "pays": "Bénin",
+        "duree": 60,
+        "apercu": "assets/videos/puits-benin-inauguration.jpg"
+      },
+      {
+        "id": "assets/videos/puits-avant-eau-insalubre.mp4",
+        "pays": "Afrique de l'Ouest",
+        "duree": 60,
+        "apercu": "assets/videos/puits-avant-eau-insalubre.jpg"
+      },
+      {
+        "id": "assets/videos/puits-togo-repas.mp4",
+        "pays": "Togo",
+        "duree": 60,
+        "apercu": "assets/videos/puits-togo-repas.jpg"
+      },
+      {
+        "id": "assets/videos/colis-maroc-village.mp4",
+        "pays": "Maroc",
+        "duree": 25,
+        "apercu": "assets/videos/colis-maroc-village.jpg"
+      },
+      {
+        "id": "assets/videos/colis-maroc-montagne.mp4",
+        "pays": "Maroc",
+        "duree": 56,
+        "apercu": "assets/videos/colis-maroc-montagne.jpg"
+      },
+      {
+        "id": "assets/videos/colis-maroc-sacs.mp4",
+        "pays": "Maroc",
+        "duree": 47,
+        "apercu": "assets/videos/colis-maroc-sacs.jpg"
+      }
+    ],
     "baseUrl": "https://coeurenaction.be/",
     "majLe": "2026-11-25",
     "paiementEnLigne": true,
     "creeLe": "2025-01-20",
-    "parrainageMensuel": null,
+    "parrainageMensuel": 50,
+    "parrainageFamille": 100,
     "banque": "Beobank",
     "bic": "CTBKBEBX"
   },
@@ -35,7 +85,7 @@
       "id": "puits",
       "domaine": "Eau",
       "titre": "Forer des puits d'eau potable",
-      "lieu": "Afrique de l'Ouest (à préciser)",
+      "lieu": "Bénin et Togo",
       "couleur": "#0E5A8A",
       "image": "puits-inauguration.jpg",
       "resume": "Un puits donne de l'eau propre à tout un village, pour des années.",
@@ -63,7 +113,38 @@
           "un puits complet, à votre nom ou à celui d'un proche"
         ]
       ],
-      "alt": "Inauguration d'un puits financé en sadaqa jariya : bénévoles de Cœur en Action, villageois et bassines d'eau devant le panneau du projet"
+      "alt": "Inauguration d'un puits financé en sadaqa jariya : bénévoles de Cœur en Action, villageois et bassines d'eau devant le panneau du projet",
+      "galerie": [
+        {
+          "type": "photo",
+          "src": "terrain/puits-benin-inauguration.jpg",
+          "alt": "Inauguration d'un puits au Bénin : l'eau jaillit devant des bénévoles en gilet jaune et des enfants"
+        },
+        {
+          "type": "video",
+          "src": "videos/puits-avant-eau-insalubre.mp4",
+          "apercu": "videos/puits-avant-eau-insalubre.jpg",
+          "legende": "Avant le puits : l'eau stagnante que boivent les habitants"
+        },
+        {
+          "type": "video",
+          "src": "videos/puits-benin-inauguration.mp4",
+          "apercu": "videos/puits-benin-inauguration.jpg",
+          "legende": "Inauguration d'un puits au Bénin"
+        },
+        {
+          "type": "video",
+          "src": "videos/puits-togo-ecole.mp4",
+          "apercu": "videos/puits-togo-ecole.jpg",
+          "legende": "Un puits devant une école au Togo"
+        },
+        {
+          "type": "video",
+          "src": "videos/puits-togo-repas.mp4",
+          "apercu": "videos/puits-togo-repas.jpg",
+          "legende": "Puits et repas pour les élèves au Togo"
+        }
+      ]
     },
     {
       "id": "colis",
@@ -96,6 +177,42 @@
           150,
           "cinq familles nourries"
         ]
+      ],
+      "galerie": [
+        {
+          "type": "photo",
+          "src": "terrain/colis-maroc-distribution.jpg",
+          "alt": "Bénévoles préparant des sacs de riz, d'huile et de vivres dans un village du Maroc"
+        },
+        {
+          "type": "photo",
+          "src": "terrain/colis-maroc-brouette.jpg",
+          "alt": "Deux bénévoles livrent un colis en brouette à des habitants âgés au Maroc"
+        },
+        {
+          "type": "video",
+          "src": "videos/colis-maroc-village.mp4",
+          "apercu": "videos/colis-maroc-village.jpg",
+          "legende": "Distribution dans un village de montagne au Maroc"
+        },
+        {
+          "type": "video",
+          "src": "videos/colis-maroc-montagne.mp4",
+          "apercu": "videos/colis-maroc-montagne.jpg",
+          "legende": "Livraison de colis en montagne au Maroc"
+        },
+        {
+          "type": "video",
+          "src": "videos/colis-maroc-sacs.mp4",
+          "apercu": "videos/colis-maroc-sacs.jpg",
+          "legende": "Remise des sacs de vivres aux familles au Maroc"
+        },
+        {
+          "type": "video",
+          "src": "videos/colis-distribution.mp4",
+          "apercu": "videos/colis-distribution.jpg",
+          "legende": "Préparation et distribution de colis"
+        }
       ]
     },
     {
@@ -104,7 +221,7 @@
       "titre": "Rénover une école et l'équiper",
       "lieu": "À préciser",
       "couleur": "#5B3F8C",
-      "image": null,
+      "image": "terrain/ecole-togo-classe.jpg",
       "resume": "Des classes rénovées, des cartables et des fournitures pour chaque élève.",
       "texte": [
         "L'éducation est la clé d'un futur meilleur. Nous rénovons des écoles et fournissons du matériel scolaire aux enfants défavorisés.",
@@ -129,7 +246,30 @@
           500,
           "la rénovation d'une salle de classe"
         ]
-      ]
+      ],
+      "galerie": [
+        {
+          "type": "photo",
+          "src": "terrain/ecole-togo-classe.jpg",
+          "alt": "Un bénévole en selfie avec des élèves en uniforme vert dans une classe au Togo"
+        },
+        {
+          "type": "photo",
+          "src": "terrain/ecole-togo-eleves.jpg",
+          "alt": "Un bénévole entouré d'élèves souriants dans une école au Togo"
+        },
+        {
+          "type": "photo",
+          "src": "terrain/ecole-togo-velos.jpg",
+          "alt": "Vélos neufs alignés devant une banderole de distribution aux étudiants du Togo"
+        },
+        {
+          "type": "photo",
+          "src": "terrain/ecole-togo-velo.jpg",
+          "alt": "Un étudiant reçoit son vélo des mains d'un bénévole au Togo"
+        }
+      ],
+      "alt": "Un bénévole en selfie avec des élèves en uniforme vert dans une classe au Togo"
     },
     {
       "id": "sante",
@@ -195,6 +335,20 @@
           100,
           "une maraude complète"
         ]
+      ],
+      "galerie": [
+        {
+          "type": "video",
+          "src": "videos/sans-abris-bruxelles-maraude.mp4",
+          "apercu": "videos/sans-abris-bruxelles-maraude.jpg",
+          "legende": "Maraude de nuit à Bruxelles"
+        },
+        {
+          "type": "video",
+          "src": "videos/sans-abris-bruxelles-sandwichs.mp4",
+          "apercu": "videos/sans-abris-bruxelles-sandwichs.jpg",
+          "legende": "Préparation des sandwichs pour la maraude"
+        }
       ]
     },
     {
@@ -261,6 +415,13 @@
           100,
           "une action d'urgence lancée plus vite"
         ]
+      ],
+      "galerie": [
+        {
+          "type": "photo",
+          "src": "terrain/repas-enfants.jpg",
+          "alt": "Un bénévole fait manger des enfants assis devant une maison"
+        }
       ]
     }
   ]
