@@ -4,5 +4,5 @@
 return [
     'SUMUP_API_KEY'       => '',   // clé secrète SumUp (espace SumUp > Développeurs > Clés API)
     'SUMUP_MERCHANT_CODE' => '',   // code marchand (profil SumUp)
-    'SITE_URL'            => 'https://coeurenaction.org/v2',  // adresse du site, sans barre finale
+    'SITE_URL'            => 'https://coeurenaction.be',  // adresse du site, sans barre finale
 ];

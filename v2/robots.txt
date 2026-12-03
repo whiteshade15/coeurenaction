@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://whiteshade15.github.io/coeurenaction/v2/sitemap.xml
+Sitemap: https://coeurenaction.be/sitemap.xml

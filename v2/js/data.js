@@ -78,7 +78,7 @@ window.CEA = {
     "apercu": "assets/videos/apercu-9.jpg"
    }
   ],
-  "baseUrl": "https://whiteshade15.github.io/coeurenaction/v2/",
+  "baseUrl": "https://coeurenaction.be/",
   "majLe": "2026-11-25",
   "paiementEnLigne": true,
   "creeLe": "2025-01-20",
