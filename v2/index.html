@@ -158,7 +158,7 @@
 (function(){
   animerJauges();
   initDonRapide(document.getElementById("don-rapide"),"general");
-  var rail=document.getElementById("rail"); if(rail) initVideos(rail);
+  initVideos(document.getElementById("rail"));
   document.getElementById("form-news").addEventListener("submit",function(e){
     e.preventDefault(); var i=document.getElementById("news-email"), s=document.getElementById("news-etat");
     if(!i.checkValidity()){s.textContent="Entrez une adresse e-mail valide, par exemple nom@email.be.";i.focus();return;}
