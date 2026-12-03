@@ -311,3 +311,45 @@ legend{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.2rem);margin-bott
 .galerie video{object-fit:contain;background:#1c1c1c}
 .galerie figcaption{font-size:.95rem;margin-top:.4rem}
 .rail .video.lecture video{width:100%;height:100%;object-fit:contain;background:#000}
+
+/* Réalisations (accueil) */
+.realisations{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1.4rem}
+.realisation{display:flex;flex-direction:column;gap:.35rem;color:inherit;text-decoration:none}
+.realisation-visuel{display:block;aspect-ratio:4/3;border-radius:var(--rayon);overflow:hidden;background:var(--sable-2);margin-bottom:.4rem}
+.realisation-visuel img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.realisation:hover img{transform:scale(1.03)}
+.realisation-lieu{font-size:.92rem;font-weight:700;color:var(--rouge-texte)}
+.realisation strong{font-size:1.15rem;line-height:1.3}
+.realisation:hover strong{text-decoration:underline}
+.realisation:focus-visible{outline:3px solid var(--rouge-action);outline-offset:4px;border-radius:var(--rayon)}
+/* Avant / après */
+.avant-apres{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.avant-apres figure{margin:0}
+.avant-apres video{width:100%;aspect-ratio:16/9;background:#1c1c1c;border-radius:var(--rayon);display:block}
+.avant-apres figcaption{margin-top:.4rem;font-size:.95rem}
+.etiquette{display:inline-block;font-family:var(--display);font-size:1.4rem;letter-spacing:.02em;margin-bottom:.5rem;padding:.1rem .7rem;border-radius:6px;background:var(--pierre);color:var(--blanc)}
+.etiquette-apres{background:var(--vert)}
+@media (max-width:700px){.avant-apres{grid-template-columns:1fr}}
+/* Carte des pays */
+.carte{width:100%;height:auto;display:block}
+.carte circle{fill:var(--rouge-action);stroke:var(--blanc);stroke-width:4}
+.carte text{font-family:var(--texte);font-weight:700;font-size:26px;fill:var(--noir);paint-order:stroke;stroke:var(--blanc);stroke-width:6px}
+/* Campagne en cours */
+.campagne{background:var(--noir);color:var(--blanc);padding:clamp(2rem,5vw,3.2rem) 0}
+.campagne-grille{display:grid;grid-template-columns:1.4fr 1fr;gap:1.6rem;align-items:center}
+.campagne .lieu{color:#ff8a96}
+.campagne h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:.3rem 0 .8rem}
+.campagne p{max-width:var(--mesure)}
+.campagne .btn:not(.btn-don){background:transparent;color:var(--blanc);border-color:var(--blanc)}
+.campagne .btn:not(.btn-don):hover{background:var(--blanc);color:var(--noir)}
+.campagne-grille>p{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:flex-end}
+@media (max-width:800px){.campagne-grille{grid-template-columns:1fr}.campagne-grille>p{justify-content:flex-start}}
+/* Page « Nos actions » et galeries par action */
+.filtres-pays{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;padding:0;margin:1.6rem 0 0}
+.filtres-pays a{display:inline-block;padding:.45rem 1rem;border:2px solid var(--noir);border-radius:999px;color:inherit;text-decoration:none;font-weight:700}
+.filtres-pays a:hover,.filtres-pays a:focus-visible{background:var(--noir);color:var(--blanc)}
+.titre-pays{font-size:clamp(2.2rem,5vw,3.4rem);margin:3rem 0 0;padding-top:1rem;border-top:3px solid var(--noir);scroll-margin-top:5rem}
+.action{margin:2rem 0 0;scroll-margin-top:5rem}
+.action h2,.action h3{font-size:1.8rem;margin:0 0 .3rem}
+.action>p{max-width:var(--mesure)}
+.action .galerie{margin-top:1rem}

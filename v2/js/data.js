@@ -22,56 +22,6 @@ window.CEA = {
    "instagram": "https://www.instagram.com/coeur_en_action_asbl",
    "tiktok": "https://www.tiktok.com/@coeurenaction_asbl"
   },
-  "videos": [
-   {
-    "id": "assets/videos/sans-abris-bruxelles-maraude.mp4",
-    "pays": "Bruxelles",
-    "duree": 60,
-    "apercu": "assets/videos/sans-abris-bruxelles-maraude.jpg"
-   },
-   {
-    "id": "assets/videos/puits-togo-ecole.mp4",
-    "pays": "Togo",
-    "duree": 60,
-    "apercu": "assets/videos/puits-togo-ecole.jpg"
-   },
-   {
-    "id": "assets/videos/puits-benin-inauguration.mp4",
-    "pays": "Bénin",
-    "duree": 60,
-    "apercu": "assets/videos/puits-benin-inauguration.jpg"
-   },
-   {
-    "id": "assets/videos/puits-avant-eau-insalubre.mp4",
-    "pays": "Afrique de l'Ouest",
-    "duree": 60,
-    "apercu": "assets/videos/puits-avant-eau-insalubre.jpg"
-   },
-   {
-    "id": "assets/videos/puits-togo-repas.mp4",
-    "pays": "Togo",
-    "duree": 60,
-    "apercu": "assets/videos/puits-togo-repas.jpg"
-   },
-   {
-    "id": "assets/videos/colis-maroc-village.mp4",
-    "pays": "Maroc",
-    "duree": 25,
-    "apercu": "assets/videos/colis-maroc-village.jpg"
-   },
-   {
-    "id": "assets/videos/colis-maroc-montagne.mp4",
-    "pays": "Maroc",
-    "duree": 56,
-    "apercu": "assets/videos/colis-maroc-montagne.jpg"
-   },
-   {
-    "id": "assets/videos/colis-maroc-sacs.mp4",
-    "pays": "Maroc",
-    "duree": 47,
-    "apercu": "assets/videos/colis-maroc-sacs.jpg"
-   }
-  ],
   "baseUrl": "https://coeurenaction.be/",
   "majLe": "2026-11-25",
   "paiementEnLigne": true,
@@ -114,38 +64,7 @@ window.CEA = {
      "un puits complet, à votre nom ou à celui d'un proche"
     ]
    ],
-   "alt": "Inauguration d'un puits financé en sadaqa jariya : bénévoles de Cœur en Action, villageois et bassines d'eau devant le panneau du projet",
-   "galerie": [
-    {
-     "type": "photo",
-     "src": "terrain/puits-benin-inauguration.jpg",
-     "alt": "Inauguration d'un puits au Bénin : l'eau jaillit devant des bénévoles en gilet jaune et des enfants"
-    },
-    {
-     "type": "video",
-     "src": "videos/puits-avant-eau-insalubre.mp4",
-     "apercu": "videos/puits-avant-eau-insalubre.jpg",
-     "legende": "Avant le puits : l'eau stagnante que boivent les habitants"
-    },
-    {
-     "type": "video",
-     "src": "videos/puits-benin-inauguration.mp4",
-     "apercu": "videos/puits-benin-inauguration.jpg",
-     "legende": "Inauguration d'un puits au Bénin"
-    },
-    {
-     "type": "video",
-     "src": "videos/puits-togo-ecole.mp4",
-     "apercu": "videos/puits-togo-ecole.jpg",
-     "legende": "Un puits devant une école au Togo"
-    },
-    {
-     "type": "video",
-     "src": "videos/puits-togo-repas.mp4",
-     "apercu": "videos/puits-togo-repas.jpg",
-     "legende": "Puits et repas pour les élèves au Togo"
-    }
-   ]
+   "alt": "Inauguration d'un puits financé en sadaqa jariya : bénévoles de Cœur en Action, villageois et bassines d'eau devant le panneau du projet"
   },
   {
    "id": "colis",
@@ -178,42 +97,6 @@ window.CEA = {
      150,
      "cinq familles nourries"
     ]
-   ],
-   "galerie": [
-    {
-     "type": "photo",
-     "src": "terrain/colis-maroc-distribution.jpg",
-     "alt": "Bénévoles préparant des sacs de riz, d'huile et de vivres dans un village du Maroc"
-    },
-    {
-     "type": "photo",
-     "src": "terrain/colis-maroc-brouette.jpg",
-     "alt": "Deux bénévoles livrent un colis en brouette à des habitants âgés au Maroc"
-    },
-    {
-     "type": "video",
-     "src": "videos/colis-maroc-village.mp4",
-     "apercu": "videos/colis-maroc-village.jpg",
-     "legende": "Distribution dans un village de montagne au Maroc"
-    },
-    {
-     "type": "video",
-     "src": "videos/colis-maroc-montagne.mp4",
-     "apercu": "videos/colis-maroc-montagne.jpg",
-     "legende": "Livraison de colis en montagne au Maroc"
-    },
-    {
-     "type": "video",
-     "src": "videos/colis-maroc-sacs.mp4",
-     "apercu": "videos/colis-maroc-sacs.jpg",
-     "legende": "Remise des sacs de vivres aux familles au Maroc"
-    },
-    {
-     "type": "video",
-     "src": "videos/colis-distribution.mp4",
-     "apercu": "videos/colis-distribution.jpg",
-     "legende": "Préparation et distribution de colis"
-    }
    ]
   },
   {
@@ -247,28 +130,6 @@ window.CEA = {
      500,
      "la rénovation d'une salle de classe"
     ]
-   ],
-   "galerie": [
-    {
-     "type": "photo",
-     "src": "terrain/ecole-togo-classe.jpg",
-     "alt": "Un bénévole en selfie avec des élèves en uniforme vert dans une classe au Togo"
-    },
-    {
-     "type": "photo",
-     "src": "terrain/ecole-togo-eleves.jpg",
-     "alt": "Un bénévole entouré d'élèves souriants dans une école au Togo"
-    },
-    {
-     "type": "photo",
-     "src": "terrain/ecole-togo-velos.jpg",
-     "alt": "Vélos neufs alignés devant une banderole de distribution aux étudiants du Togo"
-    },
-    {
-     "type": "photo",
-     "src": "terrain/ecole-togo-velo.jpg",
-     "alt": "Un étudiant reçoit son vélo des mains d'un bénévole au Togo"
-    }
    ],
    "alt": "Un bénévole en selfie avec des élèves en uniforme vert dans une classe au Togo"
   },
@@ -336,20 +197,6 @@ window.CEA = {
      100,
      "une maraude complète"
     ]
-   ],
-   "galerie": [
-    {
-     "type": "video",
-     "src": "videos/sans-abris-bruxelles-maraude.mp4",
-     "apercu": "videos/sans-abris-bruxelles-maraude.jpg",
-     "legende": "Maraude de nuit à Bruxelles"
-    },
-    {
-     "type": "video",
-     "src": "videos/sans-abris-bruxelles-sandwichs.mp4",
-     "apercu": "videos/sans-abris-bruxelles-sandwichs.jpg",
-     "legende": "Préparation des sandwichs pour la maraude"
-    }
    ]
   },
   {
@@ -416,8 +263,277 @@ window.CEA = {
      100,
      "une action d'urgence lancée plus vite"
     ]
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "puits-benin-togo",
+   "titre": "Des puits d'eau potable au Bénin et au Togo",
+   "projet": "puits",
+   "pays": [
+    "Bénin",
+    "Togo"
    ],
-   "galerie": [
+   "date": null,
+   "resume": "Des villages qui buvaient l'eau de mares ont aujourd'hui un puits. Nos bénévoles ont assisté aux inaugurations, avec les familles et les écoliers.",
+   "accueil": true,
+   "medias": [
+    {
+     "type": "photo",
+     "src": "terrain/puits-benin-inauguration.jpg",
+     "alt": "Inauguration d'un puits au Bénin : l'eau jaillit devant des bénévoles en gilet jaune et des enfants",
+     "pays": "Bénin"
+    },
+    {
+     "type": "video",
+     "src": "videos/puits-avant-eau-insalubre.mp4",
+     "apercu": "videos/puits-avant-eau-insalubre.jpg",
+     "legende": "Avant le puits : l'eau stagnante que boivent les habitants",
+     "duree": 60,
+     "accueil": true
+    },
+    {
+     "type": "video",
+     "src": "videos/puits-benin-inauguration.mp4",
+     "apercu": "videos/puits-benin-inauguration.jpg",
+     "legende": "Inauguration d'un puits au Bénin",
+     "duree": 60,
+     "accueil": true,
+     "pays": "Bénin"
+    },
+    {
+     "type": "video",
+     "src": "videos/puits-togo-ecole.mp4",
+     "apercu": "videos/puits-togo-ecole.jpg",
+     "legende": "Un puits devant une école au Togo",
+     "duree": 60,
+     "accueil": true,
+     "pays": "Togo"
+    },
+    {
+     "type": "video",
+     "src": "videos/puits-togo-repas.mp4",
+     "apercu": "videos/puits-togo-repas.jpg",
+     "legende": "Puits et repas pour les élèves au Togo",
+     "duree": 60,
+     "accueil": true,
+     "pays": "Togo"
+    },
+    {
+     "type": "video",
+     "src": "videos/puits-benin-togo-06.mp4",
+     "apercu": "videos/puits-benin-togo-06.jpg",
+     "legende": "Inauguration d'un puits au Togo, avec les écoliers",
+     "duree": 60,
+     "accueil": false,
+     "pays": "Togo"
+    },
+    {
+     "type": "video",
+     "src": "videos/puits-benin-togo-07.mp4",
+     "apercu": "videos/puits-benin-togo-07.jpg",
+     "legende": "Les enfants découvrent l'eau du nouveau puits",
+     "duree": 60,
+     "accueil": false,
+     "pays": "Bénin"
+    }
+   ],
+   "avantApres": {
+    "avant": "videos/puits-avant-eau-insalubre.mp4",
+    "apres": "videos/puits-benin-inauguration.mp4"
+   }
+  },
+  {
+   "id": "colis-maroc",
+   "titre": "Colis de vivres dans les villages de montagne au Maroc",
+   "projet": "colis",
+   "pays": [
+    "Maroc"
+   ],
+   "date": null,
+   "resume": "Riz, huile et produits de base livrés jusqu'aux maisons des villages isolés, parfois à la brouette.",
+   "accueil": true,
+   "medias": [
+    {
+     "type": "photo",
+     "src": "terrain/colis-maroc-distribution.jpg",
+     "alt": "Bénévoles préparant des sacs de riz, d'huile et de vivres dans un village du Maroc"
+    },
+    {
+     "type": "photo",
+     "src": "terrain/colis-maroc-brouette.jpg",
+     "alt": "Deux bénévoles livrent un colis en brouette à des habitants âgés au Maroc"
+    },
+    {
+     "type": "video",
+     "src": "videos/colis-maroc-village.mp4",
+     "apercu": "videos/colis-maroc-village.jpg",
+     "legende": "Distribution dans un village de montagne au Maroc",
+     "duree": 25,
+     "accueil": true
+    },
+    {
+     "type": "video",
+     "src": "videos/colis-maroc-montagne.mp4",
+     "apercu": "videos/colis-maroc-montagne.jpg",
+     "legende": "Livraison de colis en montagne au Maroc",
+     "duree": 56,
+     "accueil": true
+    },
+    {
+     "type": "video",
+     "src": "videos/colis-maroc-sacs.mp4",
+     "apercu": "videos/colis-maroc-sacs.jpg",
+     "legende": "Remise des sacs de vivres aux familles au Maroc",
+     "duree": 47,
+     "accueil": true
+    },
+    {
+     "type": "video",
+     "src": "videos/colis-maroc-06.mp4",
+     "apercu": "videos/colis-maroc-06.jpg",
+     "legende": "Avec une habitante, près d'un four à pain traditionnel",
+     "duree": 18,
+     "accueil": false
+    },
+    {
+     "type": "video",
+     "src": "videos/colis-maroc-07.mp4",
+     "apercu": "videos/colis-maroc-07.jpg",
+     "legende": "Sur la route des villages, sous la pluie",
+     "duree": 60,
+     "accueil": false
+    },
+    {
+     "type": "video",
+     "src": "videos/colis-maroc-08.mp4",
+     "apercu": "videos/colis-maroc-08.jpg",
+     "legende": "Visite à une famille, à l'intérieur de sa maison",
+     "duree": 57,
+     "accueil": false
+    }
+   ]
+  },
+  {
+   "id": "velos-togo",
+   "titre": "Des vélos pour les étudiants du Togo",
+   "projet": "ecole",
+   "pays": [
+    "Togo"
+   ],
+   "date": null,
+   "resume": "Des vélos neufs remis à des étudiants au Togo.",
+   "accueil": true,
+   "medias": [
+    {
+     "type": "photo",
+     "src": "terrain/ecole-togo-velos.jpg",
+     "alt": "Vélos neufs alignés devant une banderole de distribution aux étudiants du Togo"
+    },
+    {
+     "type": "photo",
+     "src": "terrain/ecole-togo-velo.jpg",
+     "alt": "Un étudiant reçoit son vélo des mains d'un bénévole au Togo"
+    }
+   ]
+  },
+  {
+   "id": "ecoles-togo",
+   "titre": "À la rencontre des élèves au Togo",
+   "projet": "ecole",
+   "pays": [
+    "Togo"
+   ],
+   "date": null,
+   "resume": "Nos bénévoles ont rendu visite aux élèves dans leurs classes.",
+   "accueil": true,
+   "medias": [
+    {
+     "type": "photo",
+     "src": "terrain/ecole-togo-classe.jpg",
+     "alt": "Un bénévole en selfie avec des élèves en uniforme vert dans une classe au Togo"
+    },
+    {
+     "type": "photo",
+     "src": "terrain/ecole-togo-eleves.jpg",
+     "alt": "Un bénévole entouré d'élèves souriants dans une école au Togo"
+    }
+   ]
+  },
+  {
+   "id": "maraudes-bruxelles",
+   "titre": "Maraudes auprès des sans-abris à Bruxelles",
+   "projet": "sans-abris",
+   "pays": [
+    "Belgique"
+   ],
+   "date": null,
+   "resume": "Le soir, nos bénévoles préparent des sandwichs et vont à la rencontre des personnes qui dorment dehors à Bruxelles.",
+   "accueil": true,
+   "medias": [
+    {
+     "type": "video",
+     "src": "videos/sans-abris-bruxelles-maraude.mp4",
+     "apercu": "videos/sans-abris-bruxelles-maraude.jpg",
+     "legende": "Maraude de nuit à Bruxelles",
+     "duree": 60,
+     "accueil": true
+    },
+    {
+     "type": "video",
+     "src": "videos/sans-abris-bruxelles-sandwichs.mp4",
+     "apercu": "videos/sans-abris-bruxelles-sandwichs.jpg",
+     "legende": "Préparation des sandwichs pour la maraude",
+     "duree": 11,
+     "accueil": false
+    },
+    {
+     "type": "video",
+     "src": "videos/maraudes-bruxelles-03.mp4",
+     "apercu": "videos/maraudes-bruxelles-03.jpg",
+     "legende": "Distribution le soir, à la sortie du coffre",
+     "duree": 44,
+     "accueil": false
+    }
+   ]
+  },
+  {
+   "id": "distribution-colis",
+   "titre": "Distribution de colis alimentaires",
+   "projet": "colis",
+   "pays": [],
+   "date": null,
+   "resume": "Préparation et remise de colis alimentaires aux familles.",
+   "accueil": false,
+   "medias": [
+    {
+     "type": "video",
+     "src": "videos/colis-distribution.mp4",
+     "apercu": "videos/colis-distribution.jpg",
+     "legende": "Préparation et distribution de colis",
+     "duree": 60,
+     "accueil": false
+    },
+    {
+     "type": "video",
+     "src": "videos/distribution-colis-02.mp4",
+     "apercu": "videos/distribution-colis-02.jpg",
+     "legende": "Remise d'un colis à une personne en fauteuil roulant",
+     "duree": 28,
+     "accueil": false
+    }
+   ]
+  },
+  {
+   "id": "repas-enfants",
+   "titre": "Un repas pour les enfants",
+   "projet": "general",
+   "pays": [],
+   "date": null,
+   "resume": "Un repas partagé avec des enfants.",
+   "accueil": false,
+   "medias": [
     {
      "type": "photo",
      "src": "terrain/repas-enfants.jpg",
@@ -425,5 +541,13 @@ window.CEA = {
     }
    ]
   }
- ]
+ ],
+ "campagne": {
+  "actif": true,
+  "titre": "L'hiver est là dans les montagnes du Maroc",
+  "texte": "Dans les villages de montagne, l'hiver est rude et les routes difficiles. Un colis de vivres aide une famille à passer la saison.",
+  "projet": "colis",
+  "action": "colis-maroc",
+  "objectif": null
+ }
 };

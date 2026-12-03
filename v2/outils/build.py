@@ -24,7 +24,7 @@ def eur(n):
     return f"{n:,.0f}".replace(",", " ") + " €"
 
 # ---------- blocs communs ----------
-LIENS = [("projets.html", "Nos projets", "projets"), ("parrainage.html", "Parrainage", "parrainage"), ("zakat.html", "Zakat", "zakat"),
+LIENS = [("projets.html", "Nos projets", "projets"), ("actions.html", "Nos actions", "actions"), ("parrainage.html", "Parrainage", "parrainage"), ("zakat.html", "Zakat", "zakat"),
          ("a-propos.html", "Qui sommes-nous", "apropos"), ("a-propos.html#transparence", "Transparence", "transparence"),
          ("contact.html", "Contact", "contact")]
 
@@ -105,7 +105,7 @@ def remplacer(doc, debut, fin, contenu):
 
 # ---------- pages existantes ----------
 PAGES = {"index.html": "accueil", "projets.html": "projets", "parrainage.html": "parrainage", "don.html": "don", "zakat.html": "zakat",
-         "a-propos.html": "apropos", "contact.html": "contact"}
+         "a-propos.html": "apropos", "contact.html": "contact", "actions.html": "actions"}
 site_ld = {"@type": "WebSite", "@id": BASE + "#site", "name": C["nom"], "url": BASE, "inLanguage": "fr-BE", "publisher": {"@id": BASE + "#asbl"}}
 
 for f in ("404.html", "merci.html"):
@@ -114,6 +114,106 @@ for f in ("404.html", "merci.html"):
     doc = re.sub(r'<header id="entete".*?</header>', lambda m: entete(""), doc, count=1, flags=re.S)
     doc = re.sub(r'<footer id="pied".*?</footer>', lambda m: pied(), doc, count=1, flags=re.S)
     (R / f).write_text(doc, encoding="utf-8")
+
+
+# ---------- actions de terrain (photos/vidéos) : voir outils/ajouter_medias.py ----------
+ACTIONS = D.get("actions", [])
+CAMP = D.get("campagne") or {}
+# position des pays sur la carte (degrés) ; ajouter ici un nouveau pays d'action si besoin
+PAYS_GPS = {"Belgique": (50.8, 4.4), "Maroc": (31.6, -7.0), "Bénin": (9.3, 2.3), "Togo": (8.6, 1.0), "Sénégal": (14.5, -14.5),
+            "Mali": (17.6, -4.0), "Niger": (17.6, 8.1), "Burkina Faso": (12.2, -1.6), "Guinée": (10.4, -10.9), "Côte d'Ivoire": (7.5, -5.5),
+            "Mauritanie": (20.3, -10.3), "Algérie": (28.0, 2.6), "Tunisie": (34.0, 9.5), "Égypte": (26.8, 30.8), "Palestine": (31.9, 35.2),
+            "Syrie": (35.0, 38.5), "Liban": (33.9, 35.9), "Turquie": (39.0, 35.2), "Yémen": (15.6, 48.5), "Soudan": (15.6, 30.2),
+            "Tchad": (15.5, 18.7), "Cameroun": (5.7, 12.4), "Nigeria": (9.1, 8.7), "Ghana": (7.9, -1.0), "Somalie": (5.2, 46.2),
+            "Bosnie-Herzégovine": (43.9, 17.7), "Libye": (26.3, 17.2)}
+ETIQUETTE_A_GAUCHE = {"Togo", "Ghana", "Côte d'Ivoire", "Liban", "Guinée"}  # évite les chevauchements entre pays voisins
+CARTE = {"lon0": -20, "lat1": 60, "k": 10, "w": 800, "h": 600}
+def projet_de(a): return next((p for p in P if p["id"] == a["projet"]), None)
+def lieu_action(a): return ", ".join(a.get("pays") or []) or (projet_de(a) or {}).get("lieu", "")
+def mois(a):
+    if not a.get("date"): return ""
+    an, mo = a["date"].split("-")[:2]
+    return ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"][int(mo) - 1] + " " + an
+def alt_de(m, a): return m.get("alt") or f'{a["titre"]} ({lieu_action(a)})'.replace(" ()", "")
+def media_html(m, a):
+    if m["type"] == "photo":
+        return f'<figure><img src="assets/{m["src"]}" alt="{e(alt_de(m, a))}" loading="lazy"></figure>'
+    leg = m.get("legende") or a["titre"]
+    return (f'<figure><video controls preload="none" playsinline poster="assets/{m["apercu"]}" src="assets/{m["src"]}" aria-label="{e(leg)}"></video>'
+            f'<figcaption>{e(leg)}</figcaption></figure>')
+def visuel_action(a):
+    m = next((m for m in a["medias"] if m["type"] == "photo"), None) or next((m for m in a["medias"]), None)
+    if not m: return ""
+    src = m["src"] if m["type"] == "photo" else m["apercu"]
+    return f'<img src="assets/{src}" alt="" loading="lazy">'
+def galerie_action(a, niveau="h2"):
+    date = f' · {mois(a)}' if a.get("date") else ""
+    p = projet_de(a)
+    lien = f'<p><a class="lien" href="{lien_projet(p)}">Soutenir le projet « {e(p["titre"])} »</a></p>' if p else ""
+    return (f'<section class="action" id="{a["id"]}" aria-labelledby="t-{a["id"]}"><{niveau} id="t-{a["id"]}">{e(a["titre"])}</{niveau}>'
+            f'<p class="lieu">{e(lieu_action(a))}{date}</p>' + (f'<p>{e(a["resume"])}</p>' if a.get("resume") else "")
+            + f'<div class="galerie">{"".join(media_html(m, a) for m in a["medias"])}</div>{lien}</section>')
+def bloc_realisations():
+    acts = [a for a in ACTIONS if a.get("accueil") and a["medias"]][:6]
+    if not acts: return ""
+    cartes = "".join(f'<a class="realisation" href="actions.html#{a["id"]}"><span class="realisation-visuel">{visuel_action(a)}</span>'
+                     f'<span class="realisation-lieu">{e(lieu_action(a))}</span><strong>{e(a["titre"])}</strong></a>' for a in acts)
+    return ('\n  <section class="bloc cadre" aria-labelledby="titre-realisations"><div class="tete-bloc">'
+            '<h2 id="titre-realisations">Ce que vos dons ont déjà permis</h2>'
+            '<p>Chaque action est filmée et photographiée par nos bénévoles, sur place.</p></div>'
+            f'<div class="realisations">{cartes}</div><p style="margin-top:2rem"><a class="btn" href="actions.html">Voir toutes nos actions</a></p></section>\n  ')
+def bloc_avant_apres():
+    a = next((a for a in ACTIONS if a.get("avantApres")), None)
+    if not a: return ""
+    av = next(m for m in a["medias"] if m["src"] == a["avantApres"]["avant"])
+    ap = next(m for m in a["medias"] if m["src"] == a["avantApres"]["apres"])
+    p = projet_de(a)
+    return ('\n  <section class="bloc fond-sable" aria-labelledby="titre-avant-apres"><div class="cadre">'
+            '<div class="tete-bloc"><h2 id="titre-avant-apres">Avant, après</h2>'
+            f'<p>{e(lieu_action(a))} : ce que change un puits.</p></div><div class="avant-apres">'
+            f'<div><span class="etiquette">Avant</span>{media_html(av, a)}</div><div><span class="etiquette etiquette-apres">Après</span>{media_html(ap, a)}</div></div>'
+            + (f'<p style="margin-top:1.6rem"><a class="btn btn-don" href="{lien_projet(p)}">Financer un puits</a></p>' if p else "")
+            + '</div></section>\n  ')
+def bloc_carte():
+    pays = []
+    for a in ACTIONS:
+        for x in a.get("pays") or []:
+            if x in PAYS_GPS and x not in pays: pays.append(x)
+    if not pays: return ""
+    k, l0, la1 = CARTE["k"], CARTE["lon0"], CARTE["lat1"]
+    points = "".join(f'<g><circle cx="{(PAYS_GPS[x][1]-l0)*k:.0f}" cy="{(la1-PAYS_GPS[x][0])*k:.0f}" r="13"/>'
+                     f'<text x="{(PAYS_GPS[x][1]-l0)*k + (-20 if x in ETIQUETTE_A_GAUCHE else 20):.0f}" y="{(la1-PAYS_GPS[x][0])*k+9:.0f}"'
+                     f'{' text-anchor="end"' if x in ETIQUETTE_A_GAUCHE else ""}>{e(x)}</text></g>' for x in pays)
+    return ('\n  <section class="bloc cadre" aria-labelledby="titre-carte"><div class="deux-col" style="align-items:center">'
+            f'<div><h2 id="titre-carte">Là où nous agissons</h2><p>{e(", ".join(pays[:-1]) + " et " + pays[-1] if len(pays) > 1 else pays[0])}. '
+            'Chaque pays a été visité par nos bénévoles.</p><p><a class="btn" href="actions.html">Voir nos actions par pays</a></p></div>'
+            f'<svg class="carte" viewBox="0 0 {CARTE["w"]} {CARTE["h"]}" role="img" aria-label="Carte des pays où agit Cœur en Action : {e(", ".join(pays))}">'
+            f'<image href="assets/carte-fond.svg" width="{CARTE["w"]}" height="{CARTE["h"]}"/>{points}</svg></div></section>\n  ')
+def bloc_campagne():
+    if not CAMP.get("actif"): return ""
+    p = next((p for p in P if p["id"] == CAMP.get("projet")), None)
+    if not p: return ""
+    return ('\n  <section class="campagne" aria-labelledby="titre-campagne"><div class="cadre campagne-grille">'
+            f'<div><span class="lieu">Campagne en cours</span><h2 id="titre-campagne">{e(CAMP["titre"])}</h2><p>{e(CAMP["texte"])}</p></div>'
+            f'<p><a class="btn btn-don" href="{lien_projet(p)}">Je donne pour cette campagne</a>'
+            + (f' <a class="btn" href="actions.html#{CAMP["action"]}">Voir sur le terrain</a>' if CAMP.get("action") else "")
+            + '</p></div></section>\n  ')
+def rail_videos():
+    vids = [(m, a) for a in ACTIONS for m in a["medias"] if m["type"] == "video" and m.get("accueil")]
+    if not vids: return ""
+    n = len(vids)
+    rail = "".join(
+        f'<button type="button" class="video" data-video="assets/{m["src"]}" aria-label="Lire la vidéo {k+1} sur {n} : {e(m.get("legende") or a["titre"])}, {m["duree"]//60} min {m["duree"]%60:02d} s">'
+        f'<img src="assets/{m["apercu"]}" alt="" loading="lazy" width="300" height="533"><span class="video-play" aria-hidden="true"></span>'
+        f'<span class="video-legende">{e(m.get("pays") or " / ".join(a.get("pays") or []) or lieu_action(a))} · {m["duree"]//60}:{m["duree"]%60:02d}</span></button>'
+        for k, (m, a) in enumerate(vids))
+    return ('\n  <section class="bloc fond-noir" aria-labelledby="titre-videos">\n    <div class="cadre">\n      <div class="tete-bloc">\n'
+            '        <div><h2 id="titre-videos">Sur le terrain, en vidéo</h2><p class="discret" style="margin-top:.6rem">Nos campagnes, filmées par nos bénévoles.</p></div>\n'
+            '        <div class="fleches"><button type="button" data-rail="-1" aria-label="Vidéos précédentes">‹</button><button type="button" data-rail="1" aria-label="Vidéos suivantes">›</button></div>\n'
+            f'      </div>\n      <div class="rail" id="rail" tabindex="0" aria-label="Vidéos des campagnes, faites défiler horizontalement">{rail}</div>\n    </div>\n  </section>\n  ')
+import unicodedata
+def slug(x): return re.sub(r"[^a-z]+", "-", unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower()).strip("-")
+def zone(doc, nom, contenu): return remplacer(doc, f"<!--{nom}-->", f"<!--/{nom}-->", f"<!--{nom}-->{contenu}<!--/{nom}-->")
 
 for f, page in PAGES.items():
     doc = (R / f).read_text(encoding="utf-8")
@@ -132,18 +232,22 @@ for f, page in PAGES.items():
         cartes = "".join(carte(next(p for p in P if p["id"] == i)) for i in ["colis", "sans-abris", "puits"])
         doc = re.sub(r'(<div class="grille-projets" id="projets-accueil">).*?(</div>\s*<p style="margin-top:2rem">)', lambda m: m.group(1) + cartes + m.group(2), doc, flags=re.S)
     if f == "index.html":
-        rail = "".join(
-            f'<button type="button" class="video" data-video="{v["id"]}" aria-label="Lire la vidéo {k+1} sur {len(C["videos"])} : {e(v["pays"])}, {v["duree"]//60} min {v["duree"]%60:02d} s">'
-            f'<img src="{v["apercu"]}" alt="" loading="lazy" width="300" height="533">'
-            f'<span class="video-play" aria-hidden="true"></span>'
-            f'<span class="video-legende">{e(v["pays"])} · {v["duree"]//60}:{v["duree"]%60:02d}</span></button>'
-            for k, v in enumerate(C["videos"]))
-        section = "" if not C["videos"] else (
-            '\n  <section class="bloc fond-noir" aria-labelledby="titre-videos">\n    <div class="cadre">\n      <div class="tete-bloc">\n'
-            '        <div><h2 id="titre-videos">Sur le terrain, en vidéo</h2><p class="discret" style="margin-top:.6rem">Nos campagnes, filmées par nos bénévoles.</p></div>\n'
-            '        <div class="fleches"><button type="button" data-rail="-1" aria-label="Vidéos précédentes">‹</button><button type="button" data-rail="1" aria-label="Vidéos suivantes">›</button></div>\n'
-            '      </div>\n      <div class="rail" id="rail" tabindex="0" aria-label="Vidéos des campagnes, faites défiler horizontalement">' + rail + '</div>\n    </div>\n  </section>\n  ')
-        doc = remplacer(doc, "<!--VIDEOS-->", "<!--/VIDEOS-->", "<!--VIDEOS-->" + section + "<!--/VIDEOS-->")  # vide si aucune vidéo dans site.json
+        doc = zone(doc, "VIDEOS", rail_videos())
+        doc = zone(doc, "REALISATIONS", bloc_realisations())
+        doc = zone(doc, "AVANT-APRES", bloc_avant_apres())
+        doc = zone(doc, "CARTE", bloc_carte())
+        doc = zone(doc, "CAMPAGNE", bloc_campagne())
+    if f == "actions.html":
+        pays = sorted({x for a in ACTIONS for x in (a.get("pays") or [])})
+        filtres = "".join(f'<li><a href="#pays-{slug(x)}">{e(x)}</a></li>' for x in pays)
+        corps = (f'<ul class="filtres-pays" aria-label="Aller à un pays">{filtres}</ul>' if pays else "")
+        for x in pays + [""]:
+            acts = [a for a in ACTIONS if x in (a.get("pays") or [])] if x else [a for a in ACTIONS if not a.get("pays")]
+            if not acts: continue
+            titre_p = e(x) if x else "Autres actions"
+            ancre = slug(x) if x else "autres"
+            corps += f'<h2 class="titre-pays" id="pays-{ancre}">{titre_p}</h2>' + "".join(galerie_action(a, "h3") for a in acts)
+        doc = zone(doc, "JOURNAL", corps)
     if f == "parrainage.html":
         m, fam = C.get("parrainageMensuel"), C.get("parrainageFamille")
         doc = remplacer(doc, "<!--FAMILLE-->", "<!--/FAMILLE-->", "<!--FAMILLE-->" + (f"Pour une famille entière : <strong>{fam} € par mois</strong>." if fam else "") + "<!--/FAMILLE-->")
@@ -172,14 +276,10 @@ for p in P:
     fil = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Nos projets", "item": BASE + "projets.html"},
         {"@type": "ListItem", "position": 2, "name": p["titre"], "item": BASE + f'projet-{p["id"]}.html'}]}
-    def media(m):
-        if m["type"] == "photo":
-            return f'<figure><img src="assets/{m["src"]}" alt="{e(m["alt"])}" loading="lazy"></figure>'
-        return (f'<figure><video controls preload="none" playsinline poster="assets/{m["apercu"]}" src="assets/{m["src"]}"></video>'
-                f'<figcaption>{e(m["legende"])}</figcaption></figure>')
-    galerie = (f'<h2 style="font-size:2.2rem;margin:2rem 0 1rem">Sur le terrain</h2><div class="galerie">{"".join(media(m) for m in p["galerie"])}</div>'
-               if p.get("galerie") else "")
-    doc = (modele.replace("{{TITRE_PAGE}}", e(titre)).replace("{{GALERIE}}", galerie).replace("Photos et vidéos de la réalisation seront publiées ici dès que le projet est terminé. Les donateurs les reçoivent par e-mail. " if p.get("galerie") else "\0", "").replace("{{DESC}}", e(desc))
+    acts = [a for a in ACTIONS if a["projet"] == p["id"] and a["medias"]]
+    galerie = (f'<h2 style="font-size:2.2rem;margin:2rem 0 1rem">Sur le terrain</h2>' + "".join(galerie_action(a, "h3").replace(f'<p><a class="lien" href="{lien_projet(p)}">Soutenir le projet « {e(p["titre"])} »</a></p>', "") for a in acts)
+               if acts else "")
+    doc = (modele.replace("{{TITRE_PAGE}}", e(titre)).replace("{{GALERIE}}", galerie).replace("Photos et vidéos de la réalisation seront publiées ici dès que le projet est terminé. Les donateurs les reçoivent par e-mail. " if acts else "\0", "").replace("{{DESC}}", e(desc))
            .replace("{{TETE}}", tete(f'projet-{p["id"]}.html', titre, desc, schemas=[{"@id": BASE + "#asbl", "@type": "NGO", "name": C["nom"]}, fil]))
            .replace("{{ENTETE}}", entete("projets")).replace("{{PIED}}", pied())
            .replace("{{ID}}", p["id"]).replace("{{TITRE}}", e(p["titre"])).replace("{{LIEU}}", e(p["lieu"]))
@@ -218,7 +318,7 @@ for page in R.glob("*.html"):
     for m in re.finditer(r"<script(?![^>]*\bsrc=)(?![^>]*application/ld\+json)[^>]*>(.*?)</script>", page.read_text(encoding="utf-8"), re.S):
         hashes.add("'sha256-" + base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode() + "'")
 csp = ("default-src 'self'; script-src 'self' " + " ".join(sorted(hashes)) + "; style-src 'self' 'unsafe-inline'; "
-       "img-src 'self' data:; font-src 'self'; " + ("frame-src https://player.vimeo.com; " if C["videos"] else "") + "connect-src 'self'; "
+       "img-src 'self' data:; font-src 'self'; " + "frame-src https://player.vimeo.com; " + "connect-src 'self'; "
        "form-action 'self' mailto:; base-uri 'self' " + BASE.split('/')[0] + '//' + BASE.split('/')[2] + "; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests")
 entetes = [{"key": "Content-Security-Policy", "value": csp},
            {"key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload"},
