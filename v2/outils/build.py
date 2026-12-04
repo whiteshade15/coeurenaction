@@ -55,7 +55,7 @@ PAGE_DEDIEE = {"orphelins": "parrainage.html"}
 lien_projet = lambda p: PAGE_DEDIEE.get(p["id"], f'projet-{p["id"]}.html')
 
 def carte(p, titre="h3"):
-    pct = min(100, round(p["collecte"] / p["objectif"] * 100)) if p.get("objectif") else None
+    pct = min(100, round(p["collecte"] / p["objectif"] * 100)) if C.get("compteurs") and p.get("objectif") else None
     vis = (f'<img src="assets/{p["image"]}" alt="" loading="lazy">' if p.get("image")
            else f'<div class="couverture" style="background:{p["couleur"]}">{e(p["domaine"])}</div>')
     et = (('<span class="etiquette">Urgent</span>' if p["urgence"] else "") +
@@ -263,7 +263,7 @@ for f, page in PAGES.items():
 modele = (R / "outils/modele-projet.html").read_text(encoding="utf-8")
 for p in P:
     if p["id"] in PAGE_DEDIEE: continue
-    pct = min(100, round(p["collecte"] / p["objectif"] * 100)) if p.get("objectif") else None
+    pct = min(100, round(p["collecte"] / p["objectif"] * 100)) if C.get("compteurs") and p.get("objectif") else None
     vis = (f'<img src="assets/{p["image"]}" alt="{e(p.get("alt") or "Action de terrain de Cœur en Action : " + p["domaine"].lower())}">' if p.get("image")
            else f'<div class="couverture" style="background:{p["couleur"]};font-size:clamp(3rem,9vw,6rem)">{e(p["domaine"])}</div>')
     jauge = (f'<div class="jauge" role="progressbar" aria-label="Collecte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{pct}"><span data-pct="{pct}"></span></div>'
@@ -304,7 +304,7 @@ urls = [""] + [f for f in PAGES if f != "index.html"] + [f'projet-{p["id"]}.html
                             "en Belgique et à l'international. Dons en ligne (Bancontact, carte, virement, ordre permanent), zakat, sadaqa et sadaqa jariya.\n\n"
                             "## Pages principales\n\n"
                             + "".join(f"- [{t}]({BASE}{h}): {d}\n" for h, t, d in [
-                                ("projets.html", "Nos projets", "tous les projets et l'avancement des collectes"),
+                                ("projets.html", "Nos projets", "tous les projets en cours"),
                                 ("don.html", "Faire un don", "don unique ou mensuel, zakat, sadaqa, sadaqa jariya"),
                                 ("parrainage.html", "Parrainer un orphelin", "kafala : don mensuel pour la nourriture, la scolarité et les soins d'un enfant orphelin"),
                                 ("zakat.html", "Calculateur de zakat", "calcul de la zakat al-maal (nisab, 2,5 %) et zakat al-fitr"),
@@ -338,6 +338,9 @@ Options -Indexes
   RewriteEngine On
   RewriteCond %{{HTTPS}} off
   RewriteRule ^ https://%{{HTTP_HOST}}%{{REQUEST_URI}} [L,R=301]
+  # Adresse unique : www renvoie vers l'adresse sans www (sinon l'API de paiement refuse l'origine)
+  RewriteCond %{{HTTP_HOST}} ^www\\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{{REQUEST_URI}} [L,R=301]
   # Dossiers internes : jamais servis
   RewriteRule ^(outils|prive)(/|$) - [F,L]
   RewriteRule ^api/commun\\.php$ - [F,L]
