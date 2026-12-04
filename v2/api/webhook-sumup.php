@@ -1,7 +1,7 @@
 <?php
 /* POST api/webhook-sumup.php — SumUp prévient ici quand le statut d'un paiement change.
    On relit TOUJOURS le paiement chez SumUp : une fausse notification échoue à la relecture et ne change rien.
-   À brancher plus tard : enregistrement du don, reçu par e-mail, jauges des projets. */
+   Chaque paiement relu est noté dans le registre prive/dons.json (consultable sur admin/). Reçu par e-mail : plus tard. */
 declare(strict_types=1);
 require __DIR__ . '/commun.php';
 
@@ -15,6 +15,6 @@ $cfg = cea_config();
 if ($code === 404) { http_response_code(404); exit; }
 if ($code < 200 || $code >= 300) { http_response_code(502); exit; } // SumUp réessaiera
 if (($c['merchant_code'] ?? '') !== $cfg['SUMUP_MERCHANT_CODE'] || strpos((string) ($c['checkout_reference'] ?? ''), 'CEA-') !== 0) { http_response_code(404); exit; }
-// TODO association : si $c['status'] === 'PAID', enregistrer le don et envoyer le reçu.
+if (!cea_registre_maj($id, cea_registre_depuis_sumup($c))) { http_response_code(500); exit; } // SumUp réessaiera
 error_log('webhook ' . $c['checkout_reference'] . ' ' . ($c['status'] ?? '')); // référence et statut seulement
 http_response_code(200);

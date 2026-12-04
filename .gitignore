@@ -2,3 +2,6 @@ node_modules/
 .vercel/
 .env*
 prive/config.php
+v2/prive/config.php
+v2/prive/dons.json
+v2/prive/admin-essais.json
