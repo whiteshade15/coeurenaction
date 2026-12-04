@@ -380,6 +380,12 @@ Options -Indexes
 <FilesMatch "\\.(py|md)$">
   Require all denied
 </FilesMatch>
+# Pages, styles et scripts : le navigateur redemande toujours s'ils ont changé (sinon il garde une ancienne version)
+<IfModule mod_headers.c>
+  <FilesMatch "\\.(html|css|js|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
 """, encoding="utf-8")
 
 print("Construit :", len(PAGES), "pages,", len(P), "pages projet, sitemap", len(urls), "URL, DEMO =", C["DEMO"])
