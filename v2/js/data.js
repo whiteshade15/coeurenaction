@@ -11,7 +11,7 @@ window.CEA = {
   "zakatAlFitrParPersonne": null,
   "nisabGrammesOr": 85,
   "tauxZakat": 0.025,
-  "email": "coeurenaction@hotmail.com",
+  "email": "info@coeurenaction.be",
   "tel": [
    "+32 477 30 54 41",
    "+32 465 90 95 51"
