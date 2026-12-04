@@ -176,7 +176,7 @@ window.CEA = {
    "titre": "Maraudes auprès des sans-abris à Bruxelles",
    "lieu": "Bruxelles",
    "couleur": "#2B2B2B",
-   "image": "benevoles-terrain.jpg",
+   "image": "projets/sans-abris-maraude.jpg",
    "resume": "Repas chauds, vêtements et écoute dans les rues de Bruxelles.",
    "texte": [
     "Vivre dans la rue, c'est affronter le froid, la faim et l'isolement. Nous apportons une aide concrète : repas, vêtements et solutions d'hébergement temporaire.",
@@ -201,7 +201,8 @@ window.CEA = {
      100,
      "une maraude complète"
     ]
-   ]
+   ],
+   "alt": "Des bénévoles de Cœur en Action, en gilet, lors d'une maraude de nuit à Bruxelles"
   },
   {
    "id": "orphelins",
