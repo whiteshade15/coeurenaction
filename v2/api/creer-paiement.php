@@ -19,7 +19,7 @@ if ($origine !== '' && $origine !== $origineSite) cea_json(403, ['erreur' => 'Or
 $d = json_decode((string) file_get_contents('php://input', false, null, 0, 20000), true);
 if (!is_array($d)) cea_json(400, ['erreur' => 'Requête illisible.']);
 
-$types = ['sadaqa' => 'Sadaqa', 'zakat' => 'Zakat', 'sadaqa-jariya' => 'Sadaqa jariya', 'parrainage' => "Parrainage d'orphelin", 'zakat-fitr' => 'Zakat al-fitr'];
+$types = CEA_TYPES;
 $projets = []; foreach ($site['projets'] ?? [] as $pr) $projets[$pr['id']] = $pr;
 $type = is_string($d['type'] ?? null) ? $d['type'] : ''; $pid = is_string($d['projet'] ?? null) ? $d['projet'] : '';
 $projet = $projets[$pid] ?? null;
@@ -51,4 +51,9 @@ if ($code < 200 || $code >= 300 || empty($j['hosted_checkout_url'])) {
     error_log('creer-paiement ' . $code . ' ' . ($j['error_code'] ?? '')); // jamais le corps de la requête
     cea_json(502, ['erreur' => "Le paiement n'a pas pu être créé. Réessayez ou faites un virement."]);
 }
+// Registre des dons : le paiement est noté « en attente », le webhook le passe à « payé » (voir admin/).
+if (is_string($j['id'] ?? null)) cea_registre_maj($j['id'], ['ref' => $ref, 'cree' => gmdate('c'), 'montant' => $montant,
+    'type' => $type, 'projet' => $projet['id'], 'moyen' => $d['moyen'], 'statut' => 'PENDING']);
+// Coordonnées gardées à part, le temps d'envoyer l'e-mail de confirmation (effacées ensuite).
+if (is_string($j['id'] ?? null)) cea_contact_garder($j['id'], $email, $prenom, $texte($d['dedicace'] ?? '', 80));
 cea_json(200, ['checkoutUrl' => $j['hosted_checkout_url']]);
