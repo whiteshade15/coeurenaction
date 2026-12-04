@@ -142,7 +142,7 @@ window.CEA = {
    "titre": "Soins et médicaments pour les plus vulnérables",
    "lieu": "",
    "couleur": "#0F7A4A",
-   "image": null,
+   "image": "projets/sante-illustration.jpg",
    "resume": "Des médicaments et des soins là où il n'y a ni pharmacie ni médecin.",
    "texte": [
     "L'accès aux soins est un droit fondamental. Nous construisons des cliniques et distribuons des médicaments là où les soins manquent.",
@@ -167,7 +167,8 @@ window.CEA = {
      800,
      "l'équipement d'une salle de soins"
     ]
-   ]
+   ],
+   "alt": "Illustration : un stéthoscope sur fond bleu (photo Etactics Inc, Unsplash)"
   },
   {
    "id": "sans-abris",
@@ -208,7 +209,7 @@ window.CEA = {
    "titre": "Parrainer un orphelin",
    "lieu": "",
    "couleur": "#7A1F3D",
-   "image": null,
+   "image": "projets/orphelins-illustration.jpg",
    "resume": "Un don mensuel pour la nourriture, la scolarité et les soins d'un enfant orphelin.",
    "texte": [
     "Un orphelin parrainé, c'est un enfant qui mange à sa faim, qui va à l'école et qui est soigné quand il tombe malade.",
@@ -233,7 +234,8 @@ window.CEA = {
      100,
      "soutient deux enfants pendant un mois"
     ]
-   ]
+   ],
+   "alt": "Illustration : la main d'un bébé dans la paume d'un adulte (photo Izabelly Marques, Unsplash)"
   },
   {
    "id": "general",
@@ -241,7 +243,7 @@ window.CEA = {
    "titre": "Là où le besoin est le plus grand",
    "lieu": "Belgique et international",
    "couleur": "#F3162D",
-   "image": null,
+   "image": "terrain/colis-tchad-01.jpg",
    "resume": "Vous nous laissez choisir le projet le plus urgent du moment.",
    "texte": [
     "Votre don va au projet qui en a le plus besoin au moment où il arrive : une urgence, un projet presque financé, une distribution à boucler.",
@@ -266,7 +268,8 @@ window.CEA = {
      100,
      "une action d'urgence lancée plus vite"
     ]
-   ]
+   ],
+   "alt": "Un bénévole de Cœur en Action dans un village du Tchad"
   }
  ],
  "actions": [
