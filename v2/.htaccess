@@ -13,6 +13,9 @@ Options -Indexes
   RewriteEngine On
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Adresse unique : www renvoie vers l'adresse sans www (sinon l'API de paiement refuse l'origine)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
   # Dossiers internes : jamais servis
   RewriteRule ^(outils|prive)(/|$) - [F,L]
   RewriteRule ^api/commun\.php$ - [F,L]

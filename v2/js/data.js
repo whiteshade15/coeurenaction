@@ -1,7 +1,7 @@
 /* Fichier généré par outils/build.py depuis data/site.json : ne pas modifier à la main. */
 window.CEA = {
  "config": {
-  "DEMO": true,
+  "DEMO": false,
   "nom": "Cœur en Action ASBL",
   "iban": "BE62 9502 3442 2861",
   "bce": "1018.931.055",
@@ -44,9 +44,9 @@ window.CEA = {
     "L'eau est vitale, mais trop de populations en sont encore privées. Nous forons des puits et installons des systèmes de distribution pour garantir un accès durable à une eau propre.",
     "C'est moins de maladies liées à l'eau, de meilleures conditions de vie, et du temps rendu aux enfants qui allaient chercher l'eau au lieu d'aller à l'école."
    ],
-   "objectif": 8000,
-   "collecte": 3150,
-   "donateurs": 64,
+   "objectif": null,
+   "collecte": null,
+   "donateurs": null,
    "jariya": true,
    "zakat": true,
    "urgence": false,
@@ -78,9 +78,9 @@ window.CEA = {
     "Personne ne devrait souffrir de la faim. Nous distribuons des colis alimentaires et des repas chauds aux familles démunies et aux plus vulnérables.",
     "Un repas, c'est plus qu'une assiette : c'est du réconfort, de la dignité et de l'espoir."
    ],
-   "objectif": 5000,
-   "collecte": 4120,
-   "donateurs": 131,
+   "objectif": null,
+   "collecte": null,
+   "donateurs": null,
    "jariya": false,
    "zakat": true,
    "urgence": true,
@@ -111,9 +111,9 @@ window.CEA = {
     "L'éducation est la clé d'un futur meilleur. Nous rénovons des écoles et fournissons du matériel scolaire aux enfants défavorisés.",
     "Apprendre dans de bonnes conditions, avec un cartable et des fournitures, c'est une vraie chance d'échapper à la précarité."
    ],
-   "objectif": 12000,
-   "collecte": 2600,
-   "donateurs": 38,
+   "objectif": null,
+   "collecte": null,
+   "donateurs": null,
    "jariya": true,
    "zakat": true,
    "urgence": false,
@@ -145,9 +145,9 @@ window.CEA = {
     "L'accès aux soins est un droit fondamental. Nous construisons des cliniques et distribuons des médicaments là où les soins manquent.",
     "De meilleures infrastructures et des traitements accessibles sauvent des vies et redonnent espoir."
    ],
-   "objectif": 10000,
-   "collecte": 1850,
-   "donateurs": 29,
+   "objectif": null,
+   "collecte": null,
+   "donateurs": null,
    "jariya": true,
    "zakat": true,
    "urgence": false,
@@ -178,9 +178,9 @@ window.CEA = {
     "Vivre dans la rue, c'est affronter le froid, la faim et l'isolement. Nous apportons une aide concrète : repas, vêtements et solutions d'hébergement temporaire.",
     "Et au-delà des besoins essentiels, du réconfort et de l'écoute. Personne ne devrait être laissé de côté."
    ],
-   "objectif": 3000,
-   "collecte": 2240,
-   "donateurs": 87,
+   "objectif": null,
+   "collecte": null,
+   "donateurs": null,
    "jariya": false,
    "zakat": true,
    "urgence": true,
