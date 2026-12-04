@@ -215,8 +215,29 @@ import unicodedata
 def slug(x): return re.sub(r"[^a-z]+", "-", unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower()).strip("-")
 def zone(doc, nom, contenu): return remplacer(doc, f"<!--{nom}-->", f"<!--/{nom}-->", f"<!--{nom}-->{contenu}<!--/{nom}-->")
 
+# ---------- infos à fournir par l'association (rubrique "infos" de site.json) ----------
+# Champ vide ("" ou null) = rien n'est affiché sur le site. Remplir le champ puis relancer ce script.
+INFOS = D.get("infos") or {}
+def info(k):
+    v = INFOS.get(k)
+    return v.strip() if isinstance(v, str) else v
+def lien_ext(url, texte): return f'<a href="{e(url)}" rel="noopener">{texte}</a>'
+def zones_infos(doc, f):
+    if f == "a-propos.html":
+        liens = [lien_ext(info(k), t) for k, t in (("comptesLien", "Consulter nos comptes"), ("rapportActiviteLien", "Lire notre rapport d'activité")) if info(k)]
+        doc = zone(doc, "COMPTES", (" " + " · ".join(liens)) if liens else "")
+        part = info("partDonsTerrain")
+        doc = zone(doc, "PART-TERRAIN", (f'<li><strong>Part des dons sur le terrain</strong><p><strong>{e(part)} %</strong> des dons vont directement sur le terrain'
+                                         + (f' ({e(info("partDonsTerrainSource"))})' if info("partDonsTerrainSource") else "") + ".</p></li>") if part not in (None, "") else "")
+        gouv = info("gouvernance")
+        doc = zone(doc, "GOUVERNANCE", f'<li><strong>Gouvernance</strong><p>{e(gouv)}</p></li>' if gouv else "")
+    if f == "parrainage.html":
+        for nom, k in (("PRISE-EN-CHARGE", "parrainagePriseEnCharge"), ("NOUVELLES", "parrainageNouvelles"), ("ZAKAT-PARRAINAGE", "parrainageZakat")):
+            doc = zone(doc, nom, (" " + e(info(k))) if info(k) else "")
+    return doc
+
 for f, page in PAGES.items():
-    doc = (R / f).read_text(encoding="utf-8")
+    doc = zones_infos((R / f).read_text(encoding="utf-8"), f)
     # nettoyage des anciennes balises écrites à la main
     doc = re.sub(r'\s*<meta (property="og:[^"]+"|name="robots"|name="twitter:[^"]+")[^>]*>', "", doc)
     doc = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', "", doc, flags=re.S)

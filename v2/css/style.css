@@ -155,7 +155,7 @@ textarea{min-height:8rem;resize:vertical}
 .engagements li{border-top:2px solid var(--noir);padding-top:1rem}
 .engagements strong{display:block;font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1.05;margin-bottom:.4rem}
 .engagements p{font-size:1.02rem;margin:0}
-.a-completer{display:inline-block;background:#FFF3B0;color:#3d3200;border-radius:6px;padding:.05rem .45rem;font-size:.85rem;font-weight:700}
+.a-completer{display:none} /* infos manquantes : jamais affichées en ligne, voir "infos" dans data/site.json */
 
 /* Étapes (vraie séquence) */
 .etapes{list-style:none;counter-reset:e;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.6rem}
