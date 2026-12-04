@@ -102,9 +102,9 @@
     g.addEventListener("mouseleave",function(){l.classList.remove("actif");});
   });
   /* Carte : les pointillés partent de la Belgique, chaque pays apparaît quand sa ligne l'atteint.
-     Sans JavaScript ou si l'utilisateur demande moins d'animations, tout reste visible d'emblée. */
+     Sans JavaScript, tout reste visible d'emblée. Joué chez tous les visiteurs (choix de l'ASBL). */
   var carte=document.querySelector("svg.carte");
-  if(carte&&"IntersectionObserver" in window&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){
+  if(carte&&"IntersectionObserver" in window){
     var lignes=[].slice.call(carte.querySelectorAll(".liaison-pays"));
     if(lignes.length){
       lignes.forEach(function(l){var pt=carte.querySelector('.point-pays[data-pays="'+l.getAttribute("data-pays")+'"]');if(pt)pt.classList.add("attente");});
