@@ -107,15 +107,25 @@
   if(carte&&"IntersectionObserver" in window){
     var lignes=[].slice.call(carte.querySelectorAll(".liaison-pays"));
     if(lignes.length){
-      lignes.forEach(function(l){var pt=carte.querySelector('.point-pays[data-pays="'+l.getAttribute("data-pays")+'"]');if(pt)pt.classList.add("attente");});
+      var point=function(l){return carte.querySelector('.point-pays[data-pays="'+l.getAttribute("data-pays")+'"]');};
+      var cacher=function(){lignes.forEach(function(l){l.classList.remove("trace-on");var pt=point(l);if(pt){pt.classList.add("attente","cible");}});};
+      var PAS=900,TRACE=1300,PAUSE=2500,FONDU=700;
+      var jouer=function(){
+        lignes.forEach(function(l,i){
+          setTimeout(function(){l.classList.add("trace-on");},i*PAS);
+          setTimeout(function(){var pt=point(l);if(pt)pt.classList.remove("attente");},i*PAS+TRACE);
+        });
+        /* En boucle : pause, fondu, puis la séquence recommence */
+        var fin=(lignes.length-1)*PAS+TRACE+PAUSE;
+        setTimeout(function(){carte.classList.add("efface");},fin);
+        setTimeout(function(){cacher();carte.classList.remove("efface");setTimeout(jouer,400);},fin+FONDU);
+      };
+      cacher();
       carte.classList.add("pret");
       var vu=new IntersectionObserver(function(entrees){
         if(!entrees[0].isIntersecting)return;
         vu.disconnect();
-        lignes.forEach(function(l,i){
-          setTimeout(function(){l.classList.add("trace-on");},i*600);
-          setTimeout(function(){var pt=carte.querySelector('.point-pays[data-pays="'+l.getAttribute("data-pays")+'"]');if(pt)pt.classList.remove("attente");},i*600+1100);
-        });
+        jouer();
       },{threshold:0.35});
       vu.observe(carte);
     }
