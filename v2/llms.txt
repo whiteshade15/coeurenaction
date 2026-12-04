@@ -4,7 +4,7 @@
 
 ## Pages principales
 
-- [Nos projets](https://coeurenaction.be/projets.html): tous les projets et l'avancement des collectes
+- [Nos projets](https://coeurenaction.be/projets.html): tous les projets en cours
 - [Faire un don](https://coeurenaction.be/don.html): don unique ou mensuel, zakat, sadaqa, sadaqa jariya
 - [Parrainer un orphelin](https://coeurenaction.be/parrainage.html): kafala : don mensuel pour la nourriture, la scolarité et les soins d'un enfant orphelin
 - [Calculateur de zakat](https://coeurenaction.be/zakat.html): calcul de la zakat al-maal (nisab, 2,5 %) et zakat al-fitr

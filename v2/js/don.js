@@ -47,7 +47,7 @@
     $("#fitr-info").textContent=C.zakatAlFitrParPersonne?eur(C.zakatAlFitrParPersonne,2)+" par personne, montant fixé par l'association.":"Montant par personne à fixer par l'association : indiquez le total ci-dessous en attendant.";
     $("#bloc-dedicace").hidden=!(t==="sadaqa-jariya"||t==="sadaqa");
     $("#bloc-fiscal").hidden=!C.agrementFiscal;
-    $("#projet-info").textContent=(t==="zakat"&&!p.zakat)?"Ce choix n'est pas éligible à la zakat : choisissez un projet marqué « Éligible zakat ».":(p.lieu+(p.objectif?" · "+eur(p.collecte)+" collectés sur "+eur(p.objectif):""));
+    $("#projet-info").textContent=(t==="zakat"&&!p.zakat)?"Ce choix n'est pas éligible à la zakat : choisissez un projet marqué « Éligible zakat ».":(p.lieu+(C.compteurs&&p.objectif?" · "+eur(p.collecte)+" collectés sur "+eur(p.objectif):""));
     var best=null; p.impacts.forEach(function(i){if(m>=i[0])best=i;});
     $("#impact").textContent=fitr?"La zakat al-fitr est distribuée aux familles dans le besoin avant la prière de l'Aïd.":(best?eur(m)+(mens?" par mois":"")+" : "+best[1]+".":"Choisissez un montant.");
     $("#r-type").textContent=TYPES[t]; $("#r-projet").textContent=fitr?"Distribution de l'Aïd":p.titre;

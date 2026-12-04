@@ -25,6 +25,7 @@ window.CEA = {
   "baseUrl": "https://coeurenaction.be/",
   "majLe": "2026-11-25",
   "paiementEnLigne": true,
+  "compteurs": false,
   "creeLe": "2025-01-20",
   "parrainageMensuel": 50,
   "parrainageFamille": 100,
