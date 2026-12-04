@@ -36,13 +36,14 @@
       "id": "puits",
       "domaine": "Eau",
       "titre": "Forer des puits d'eau potable",
-      "lieu": "Bénin et Togo",
+      "lieu": "Bénin, Togo et Tchad",
       "couleur": "#0E5A8A",
       "image": "puits-inauguration.jpg",
       "resume": "Un puits donne de l'eau propre à tout un village, pour des années.",
       "texte": [
         "L'eau est vitale, mais trop de populations en sont encore privées. Nous forons des puits et installons des systèmes de distribution pour garantir un accès durable à une eau propre.",
-        "C'est moins de maladies liées à l'eau, de meilleures conditions de vie, et du temps rendu aux enfants qui allaient chercher l'eau au lieu d'aller à l'école."
+        "C'est moins de maladies liées à l'eau, de meilleures conditions de vie, et du temps rendu aux enfants qui allaient chercher l'eau au lieu d'aller à l'école.",
+        "Nous construisons des puits toute l'année, comme nos écoles et nos mosquées."
       ],
       "objectif": null,
       "collecte": null,
@@ -109,7 +110,8 @@
       "resume": "Des classes rénovées, des cartables et des fournitures pour chaque élève.",
       "texte": [
         "L'éducation est la clé d'un futur meilleur. Nous rénovons des écoles et fournissons du matériel scolaire aux enfants défavorisés.",
-        "Apprendre dans de bonnes conditions, avec un cartable et des fournitures, c'est une vraie chance d'échapper à la précarité."
+        "Apprendre dans de bonnes conditions, avec un cartable et des fournitures, c'est une vraie chance d'échapper à la précarité.",
+        "Nous construisons des écoles toute l'année, comme nos puits et nos mosquées."
       ],
       "objectif": null,
       "collecte": null,
@@ -267,6 +269,71 @@
     }
   ],
   "actions": [
+    {
+      "id": "puits-tchad",
+      "titre": "Un point d'eau pour un village du Tchad",
+      "projet": "puits",
+      "pays": [
+        "Tchad"
+      ],
+      "date": "2026-11",
+      "resume": "Un point d'eau construit en sadaqa jariya pour un village du Tchad : un réservoir, un panneau solaire et une rangée de robinets, réalisés en novembre 2026.",
+      "accueil": true,
+      "medias": [
+        {
+          "type": "photo",
+          "src": "terrain/puits-tchad-01.jpg",
+          "alt": "Des enfants se lavent les mains aux robinets du nouveau point d'eau, au Tchad"
+        },
+        {
+          "type": "photo",
+          "src": "terrain/puits-tchad-02.jpg",
+          "alt": "Les habitants du village devant le panneau solaire et les tuyaux du futur point d'eau, au Tchad"
+        },
+        {
+          "type": "video",
+          "src": "videos/puits-tchad-03.mp4",
+          "apercu": "videos/puits-tchad-03.jpg",
+          "legende": "Les enfants aux robinets du point d'eau, au Tchad",
+          "duree": 16,
+          "accueil": false
+        },
+        {
+          "type": "video",
+          "src": "videos/puits-tchad-04.mp4",
+          "apercu": "videos/puits-tchad-04.jpg",
+          "legende": "Le point d'eau terminé, avec son réservoir, au Tchad",
+          "duree": 34,
+          "accueil": true
+        }
+      ]
+    },
+    {
+      "id": "colis-tchad",
+      "titre": "Des vivres pour les familles au Tchad",
+      "projet": "colis",
+      "pays": [
+        "Tchad"
+      ],
+      "date": null,
+      "resume": "Des vivres remis aux familles d'un village du Tchad : sacs de denrées, huile et tomates.",
+      "accueil": false,
+      "medias": [
+        {
+          "type": "photo",
+          "src": "terrain/colis-tchad-01.jpg",
+          "alt": "Un bénévole de Cœur en Action dans un village du Tchad"
+        },
+        {
+          "type": "video",
+          "src": "videos/colis-tchad-02.mp4",
+          "apercu": "videos/colis-tchad-02.jpg",
+          "legende": "Remise de vivres à une famille, au Tchad",
+          "duree": 57,
+          "accueil": false
+        }
+      ]
+    },
     {
       "id": "puits-benin-togo",
       "titre": "Des puits d'eau potable au Bénin et au Togo",
