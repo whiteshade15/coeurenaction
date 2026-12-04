@@ -96,7 +96,7 @@ if ($jetonOk && isset($_POST['verifier'])) {
         $recent = strtotime((string) ($l['cree'] ?? $l['paye'] ?? '')) > $limite;
         if (($l['statut'] ?? '') !== 'PENDING' && !(($l['statut'] ?? '') === 'PAID' && $recent)) continue;
         [$code, $c] = cea_sumup('GET', rtrim($cfg['SUMUP_API'], '/') . '/v0.1/checkouts/' . rawurlencode((string) $id), $cfg['SUMUP_API_KEY']);
-        if ($code >= 200 && $code < 300 && ($c['merchant_code'] ?? '') === $cfg['SUMUP_MERCHANT_CODE']) { cea_registre_maj((string) $id, cea_registre_depuis_sumup($c)); $n++; }
+        if ($code >= 200 && $code < 300 && ($c['merchant_code'] ?? '') === $cfg['SUMUP_MERCHANT_CODE']) { cea_traiter_paiement((string) $id, $c); $n++; }
     }
     $message = $n . ' paiement(s) revérifié(s) auprès de SumUp.';
 }

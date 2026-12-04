@@ -54,4 +54,6 @@ if ($code < 200 || $code >= 300 || empty($j['hosted_checkout_url'])) {
 // Registre des dons : le paiement est noté « en attente », le webhook le passe à « payé » (voir admin/).
 if (is_string($j['id'] ?? null)) cea_registre_maj($j['id'], ['ref' => $ref, 'cree' => gmdate('c'), 'montant' => $montant,
     'type' => $type, 'projet' => $projet['id'], 'moyen' => $d['moyen'], 'statut' => 'PENDING']);
+// Coordonnées gardées à part, le temps d'envoyer l'e-mail de confirmation (effacées ensuite).
+if (is_string($j['id'] ?? null)) cea_contact_garder($j['id'], $email, $prenom, $texte($d['dedicace'] ?? '', 80));
 cea_json(200, ['checkoutUrl' => $j['hosted_checkout_url']]);
