@@ -101,8 +101,9 @@ function cea_contacts(callable $modifier) {
     return $res;
 }
 
-function cea_contact_garder(string $id, string $email, string $prenom, string $dedicace): void {
-    cea_contacts(function (array &$d) use ($id, $email, $prenom, $dedicace) { $d[$id] = ['email' => $email, 'prenom' => $prenom, 'dedicace' => $dedicace, 't' => time()]; });
+function cea_contact_garder(string $id, string $email, string $prenom, string $nom, string $dedicace, bool $news): void {
+    cea_contacts(function (array &$d) use ($id, $email, $prenom, $nom, $dedicace, $news) {
+        $d[$id] = ['email' => $email, 'prenom' => $prenom, 'nom' => $nom, 'dedicace' => $dedicace, 'news' => $news, 't' => time()]; });
 }
 
 /* Retire et renvoie le contact d'un paiement (null s'il n'y en a pas). */
@@ -130,6 +131,11 @@ function cea_mail_confirmation(array $contact, array $l): bool {
         . $nom . "\n" . ($C['adresse'] ?? '') . "\nBCE " . ($C['bce'] ?? '') . "\n" . rtrim((string) ($cfg['SITE_URL'] ?: ($C['baseUrl'] ?? '')), '/') . "\n";
     $entetes = ['From' => mb_encode_mimeheader($nom, 'UTF-8') . ' <' . $de . '>', 'Reply-To' => $de, 'MIME-Version' => '1.0',
         'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => '8bit'];
+    if (!empty($contact['news'])) { // abonné aux nouvelles : lien de désinscription dans le texte et en en-tête (bouton « Se désabonner » des messageries)
+        $lien = cea_lien_desinscription($contact['email']);
+        $txt .= "\nVous avez accepté de recevoir des nouvelles du terrain. Pour ne plus en recevoir : " . $lien . "\n";
+        $entetes['List-Unsubscribe'] = '<' . $lien . '>'; $entetes['List-Unsubscribe-Post'] = 'List-Unsubscribe=One-Click';
+    }
     return mail($contact['email'], mb_encode_mimeheader('Merci pour votre don à ' . $nom, 'UTF-8'), $txt, $entetes, '-f' . $de);
 }
 
@@ -142,6 +148,7 @@ function cea_traiter_paiement(string $id, array $c): bool {
         $contact = cea_contact_prendre($id);
         if ($contact) {
             $l = cea_registre_lire()[$id] ?? $champs;
+            if (!empty($contact['news'])) cea_abonne_ajouter($contact, (string) ($l['paye'] ?? ''));
             $ok = cea_mail_confirmation($contact, $l);
             cea_registre_maj($id, ['mail' => $ok ? gmdate('c') : 'echec']);
             if (!$ok) error_log('mail confirmation: échec ' . ($l['ref'] ?? '')); // jamais l'adresse
@@ -150,4 +157,53 @@ function cea_traiter_paiement(string $id, array $c): bool {
         cea_contact_prendre($id);
     }
     return true;
+}
+
+/* ---------- Donateurs qui acceptent de recevoir des nouvelles (prive/donateurs.json) ----------
+   Seuls les donateurs qui ont coché « Recevoir des nouvelles » y sont gardés (consentement), jusqu'à leur désinscription.
+   Prénom, nom, e-mail, date de l'accord, date du dernier don et nombre de dons. Jamais de donnée bancaire. */
+function cea_abonnes(callable $modifier) {
+    $h = @fopen(__DIR__ . '/../prive/donateurs.json', 'c+b');
+    if (!$h) { error_log('donateurs: ouverture impossible'); return null; }
+    flock($h, LOCK_EX);
+    $d = json_decode((string) stream_get_contents($h), true); if (!is_array($d)) $d = [];
+    $res = $modifier($d);
+    ftruncate($h, 0); rewind($h); fwrite($h, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+    fflush($h); flock($h, LOCK_UN); fclose($h);
+    return $res;
+}
+
+function cea_abonnes_lire(): array { return (array) (cea_abonnes(fn(array &$d) => $d) ?? []); }
+
+function cea_abonne_ajouter(array $c, string $dateDon): void {
+    $email = strtolower($c['email']); $date = $dateDon !== '' ? $dateDon : gmdate('c');
+    cea_abonnes(function (array &$d) use ($c, $email, $date) {
+        $a = $d[$email] ?? ['email' => $email, 'accord' => $date, 'dons' => 0];
+        $d[$email] = ['prenom' => $c['prenom'], 'nom' => $c['nom'] ?? ''] + $a;
+        $d[$email]['dernierDon'] = $date; $d[$email]['dons'] = (int) $a['dons'] + 1;
+    });
+}
+
+/* Clé secrète des liens de désinscription : créée automatiquement au premier usage dans prive/ (jamais sur GitHub). */
+function cea_secret(): string {
+    $f = __DIR__ . '/../prive/secret.key';
+    if (!is_file($f)) { @file_put_contents($f, bin2hex(random_bytes(32)), LOCK_EX); @chmod($f, 0600); }
+    return trim((string) @file_get_contents($f));
+}
+
+/* Le lien ne contient pas l'adresse e-mail, seulement une signature qui ne permet pas de la retrouver. */
+function cea_jeton_abonne(string $email): string { return substr(hash_hmac('sha256', strtolower($email), cea_secret()), 0, 32); }
+
+function cea_lien_desinscription(string $email): string {
+    $site = cea_site(); $cfg = cea_config();
+    return rtrim((string) ($cfg['SITE_URL'] ?: ($site['config']['baseUrl'] ?? '')), '/') . '/api/desinscription.php?d=' . cea_jeton_abonne($email);
+}
+
+/* Retire l'abonné dont le jeton correspond. Renvoie true si quelqu'un a été retiré. */
+function cea_abonne_retirer(string $jeton): bool {
+    if (!preg_match('/^[0-9a-f]{32}$/', $jeton)) return false;
+    return (bool) cea_abonnes(function (array &$d) use ($jeton) {
+        foreach (array_keys($d) as $email) if (hash_equals(cea_jeton_abonne((string) $email), $jeton)) { unset($d[$email]); return true; }
+        return false;
+    });
 }
