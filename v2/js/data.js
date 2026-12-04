@@ -557,6 +557,43 @@ window.CEA = {
    ]
   },
   {
+   "id": "maraudes-bruxelles",
+   "titre": "Maraudes auprès des sans-abris à Bruxelles",
+   "projet": "sans-abris",
+   "pays": [
+    "Belgique"
+   ],
+   "date": null,
+   "resume": "Le soir, nos bénévoles préparent des sandwichs et vont à la rencontre des personnes qui dorment dehors à Bruxelles.",
+   "accueil": true,
+   "medias": [
+    {
+     "type": "video",
+     "src": "videos/sans-abris-bruxelles-maraude.mp4",
+     "apercu": "videos/sans-abris-bruxelles-maraude.jpg",
+     "legende": "Maraude de nuit à Bruxelles",
+     "duree": 60,
+     "accueil": true
+    },
+    {
+     "type": "video",
+     "src": "videos/sans-abris-bruxelles-sandwichs.mp4",
+     "apercu": "videos/sans-abris-bruxelles-sandwichs.jpg",
+     "legende": "Préparation des sandwichs pour la maraude",
+     "duree": 11,
+     "accueil": false
+    },
+    {
+     "type": "video",
+     "src": "videos/maraudes-bruxelles-03.mp4",
+     "apercu": "videos/maraudes-bruxelles-03.jpg",
+     "legende": "Distribution le soir, à la sortie du coffre",
+     "duree": 44,
+     "accueil": false
+    }
+   ]
+  },
+  {
    "id": "velos-togo",
    "titre": "Des vélos pour les étudiants du Togo",
    "projet": "ecole",
@@ -599,43 +636,6 @@ window.CEA = {
      "type": "photo",
      "src": "terrain/ecole-togo-eleves.jpg",
      "alt": "Un bénévole entouré d'élèves souriants dans une école au Togo"
-    }
-   ]
-  },
-  {
-   "id": "maraudes-bruxelles",
-   "titre": "Maraudes auprès des sans-abris à Bruxelles",
-   "projet": "sans-abris",
-   "pays": [
-    "Belgique"
-   ],
-   "date": null,
-   "resume": "Le soir, nos bénévoles préparent des sandwichs et vont à la rencontre des personnes qui dorment dehors à Bruxelles.",
-   "accueil": true,
-   "medias": [
-    {
-     "type": "video",
-     "src": "videos/sans-abris-bruxelles-maraude.mp4",
-     "apercu": "videos/sans-abris-bruxelles-maraude.jpg",
-     "legende": "Maraude de nuit à Bruxelles",
-     "duree": 60,
-     "accueil": true
-    },
-    {
-     "type": "video",
-     "src": "videos/sans-abris-bruxelles-sandwichs.mp4",
-     "apercu": "videos/sans-abris-bruxelles-sandwichs.jpg",
-     "legende": "Préparation des sandwichs pour la maraude",
-     "duree": 11,
-     "accueil": false
-    },
-    {
-     "type": "video",
-     "src": "videos/maraudes-bruxelles-03.mp4",
-     "apercu": "videos/maraudes-bruxelles-03.jpg",
-     "legende": "Distribution le soir, à la sortie du coffre",
-     "duree": 44,
-     "accueil": false
     }
    ]
   },
