@@ -122,6 +122,18 @@ $nomProjet = fn($id) => $projets[$id] ?? ($id !== '' ? $id : 'Inconnu');
 $nomType = fn($t) => CEA_TYPES[$t] ?? ($t !== '' ? $t : 'Inconnu');
 $libStatut = ['PAID' => 'Payé', 'PENDING' => 'En attente', 'FAILED' => 'Échoué', 'EXPIRED' => 'Expiré', 'REMBOURSE' => 'Remboursé'];
 
+/* Export des donateurs qui ont accepté de recevoir des nouvelles (pour l'outil d'envoi de la lettre d'information). */
+if (($_GET['format'] ?? '') === 'abonnes') {
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="donateurs-nouvelles-' . $auj->format('Y-m-d') . '.csv"');
+    $out = fopen('php://output', 'w'); fwrite($out, "\xEF\xBB\xBF");
+    fputcsv($out, ['E-mail', 'Prénom', 'Nom', 'Accord donné le', 'Dernier don', 'Nombre de dons', 'Lien de désinscription'], ';', '"', '');
+    $jour = fn($t) => $t ? (new DateTime($t))->setTimezone($fuseau)->format('Y-m-d') : '';
+    foreach (cea_abonnes_lire() as $email => $ab) fputcsv($out, [$email, $ab['prenom'] ?? '', $ab['nom'] ?? '', $jour($ab['accord'] ?? ''),
+        $jour($ab['dernierDon'] ?? ''), $ab['dons'] ?? '', cea_lien_desinscription((string) $email)], ';', '"', '');
+    exit;
+}
+
 /* Export CSV (tableur) de la période. */
 if (($_GET['format'] ?? '') === 'csv') {
     header('Content-Type: text/csv; charset=utf-8');
@@ -164,6 +176,9 @@ $c = '<form method="post" style="float:right">' . $jeton . '<button name="quitte
    . $tableTotaux('Projet', $grouper($payes, 'projet'), $nomProjet)
    . $tableTotaux('Type de don', $grouper($payes, 'type'), $nomType)
    . $tableTotaux('Mois', $parMois, fn($k) => $k)
+   . '<h2>Donateurs qui reçoivent les nouvelles</h2><p>' . count(cea_abonnes_lire()) . ' personne(s) ont coché « Recevoir des nouvelles » en donnant. '
+   . '<a href="?format=abonnes">Télécharger la liste (tableur)</a></p>'
+   . '<p class="discret">Chaque nouvelle envoyée doit contenir le lien de désinscription de la personne (colonne du tableur). Les donateurs qui n\'ont pas coché la case ne sont pas gardés.</p>'
    . '<h2>Tous les paiements de la période</h2>'
    . '<form method="post" class="ligne">' . $jeton . '<button name="verifier" value="1">Revérifier auprès de SumUp</button>'
    . '<span class="discret">Met à jour les paiements en attente et repère les remboursements des 60 derniers jours.</span></form>'
