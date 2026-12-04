@@ -126,8 +126,9 @@ textarea{min-height:8rem;resize:vertical}
 .etiquette{background:var(--blanc);color:var(--noir);border-radius:999px;padding:.2rem .65rem;font-size:.82rem;font-weight:700}
 .etiquette.jariya{background:var(--vert);color:var(--blanc)}
 .projet-corps{padding:1.2rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
-.projet-corps h3 a{text-decoration:none}
-.projet-corps h3 a:hover{color:var(--rouge-texte)}
+.projet-corps h2,.projet-corps h3{font-size:clamp(1.5rem,2.4vw,1.9rem);line-height:1.08;overflow-wrap:break-word;hyphens:auto}
+.projet-corps h2 a,.projet-corps h3 a{text-decoration:none}
+.projet-corps h2 a:hover,.projet-corps h3 a:hover{color:var(--rouge-texte)}
 .projet-corps p{margin:0;font-size:1rem;color:var(--pierre)}
 .lieu{font-size:.92rem;font-weight:700}
 .jauge{height:12px;background:var(--sable-2);border-radius:999px;overflow:hidden}
