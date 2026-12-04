@@ -94,4 +94,40 @@
       b.addEventListener("click",function(){rail.scrollBy({left:+b.dataset.rail*rail.clientWidth*.85,behavior:"smooth"});});
     });
   };
+  /* Carte « Là où nous agissons » : survol d'un pays = sa liaison avec la Belgique mise en avant */
+  document.querySelectorAll(".carte .point-pays").forEach(function(g){
+    var l=document.querySelector('.carte .liaison-pays[data-pays="'+g.getAttribute("data-pays")+'"]');
+    if(!l)return;
+    g.addEventListener("mouseenter",function(){l.classList.add("actif");});
+    g.addEventListener("mouseleave",function(){l.classList.remove("actif");});
+  });
+  /* Carte : les pointillés partent de la Belgique, chaque pays apparaît quand sa ligne l'atteint.
+     Sans JavaScript, tout reste visible d'emblée. Joué chez tous les visiteurs (choix de l'ASBL). */
+  var carte=document.querySelector("svg.carte");
+  if(carte&&"IntersectionObserver" in window){
+    var lignes=[].slice.call(carte.querySelectorAll(".liaison-pays"));
+    if(lignes.length){
+      var point=function(l){return carte.querySelector('.point-pays[data-pays="'+l.getAttribute("data-pays")+'"]');};
+      var cacher=function(){lignes.forEach(function(l){l.classList.remove("trace-on");var pt=point(l);if(pt){pt.classList.add("attente","cible");}});};
+      var PAS=900,TRACE=1300,PAUSE=2500,FONDU=700;
+      var jouer=function(){
+        lignes.forEach(function(l,i){
+          setTimeout(function(){l.classList.add("trace-on");},i*PAS);
+          setTimeout(function(){var pt=point(l);if(pt)pt.classList.remove("attente");},i*PAS+TRACE);
+        });
+        /* En boucle : pause, fondu, puis la séquence recommence */
+        var fin=(lignes.length-1)*PAS+TRACE+PAUSE;
+        setTimeout(function(){carte.classList.add("efface");},fin);
+        setTimeout(function(){cacher();carte.classList.remove("efface");setTimeout(jouer,400);},fin+FONDU);
+      };
+      cacher();
+      carte.classList.add("pret");
+      var vu=new IntersectionObserver(function(entrees){
+        if(!entrees[0].isIntersecting)return;
+        vu.disconnect();
+        jouer();
+      },{threshold:0.35});
+      vu.observe(carte);
+    }
+  }
 })();

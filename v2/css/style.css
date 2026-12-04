@@ -126,8 +126,9 @@ textarea{min-height:8rem;resize:vertical}
 .etiquette{background:var(--blanc);color:var(--noir);border-radius:999px;padding:.2rem .65rem;font-size:.82rem;font-weight:700}
 .etiquette.jariya{background:var(--vert);color:var(--blanc)}
 .projet-corps{padding:1.2rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
-.projet-corps h3 a{text-decoration:none}
-.projet-corps h3 a:hover{color:var(--rouge-texte)}
+.projet-corps h2,.projet-corps h3{font-size:clamp(1.5rem,2.4vw,1.9rem);line-height:1.08;overflow-wrap:break-word;hyphens:auto}
+.projet-corps h2 a,.projet-corps h3 a{text-decoration:none}
+.projet-corps h2 a:hover,.projet-corps h3 a:hover{color:var(--rouge-texte)}
 .projet-corps p{margin:0;font-size:1rem;color:var(--pierre)}
 .lieu{font-size:.92rem;font-weight:700}
 .jauge{height:12px;background:var(--sable-2);border-radius:999px;overflow:hidden}
@@ -282,7 +283,7 @@ legend{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.2rem);margin-bott
 .pied small{display:block;margin-top:2.5rem;color:#b5ada3;border-top:1px solid #333;padding-top:1.2rem}
 
 /* Bannière cookies (aucun traceur actif par défaut) */
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*:not(.carte):not(.carte *){transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* Montants en chiffres sans zéro barré (la police de texte barre le 0) */
 .montants label,.chiffres strong,.impacts strong,.recap .total dd,.resultat .grand,.iban{font-family:var(--display);font-weight:400;letter-spacing:.02em}
@@ -332,6 +333,19 @@ legend{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.2rem);margin-bott
 @media (max-width:700px){.avant-apres{grid-template-columns:1fr}}
 /* Carte des pays */
 .carte{width:100%;height:auto;display:block}
+.carte .liaison{fill:none;stroke:var(--rouge-action);stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9;opacity:.85;animation:liaison-flux 1.6s linear infinite;transition:opacity .2s,stroke-width .2s}
+.carte:hover .liaison{opacity:.25}
+.carte .liaison-pays.actif .liaison{opacity:1;stroke-width:5}
+.carte .point-pays{cursor:default;transform-box:fill-box;transform-origin:center}
+.carte .trace{fill:none;stroke:#fff;stroke-width:14;stroke-dasharray:1 1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease-out}
+.carte.pret .liaison-pays .trace{stroke-dashoffset:1;transition:none}
+.carte.pret .liaison-pays.trace-on .trace{transition:stroke-dashoffset 1.3s ease-out}
+.carte.pret .liaison-pays.trace-on .trace{stroke-dashoffset:0}
+.carte.pret .point-pays:not(.attente){transition:opacity .45s ease-out,transform .45s ease-out}
+.carte.pret .point-pays.attente{opacity:0;transform:scale(.6)}
+.carte.pret.efface .liaison-pays{opacity:0;transition:opacity .6s ease-in}
+.carte.pret.efface .point-pays.cible{opacity:0;transition:opacity .6s ease-in}
+@keyframes liaison-flux{to{stroke-dashoffset:-24}}
 .carte circle{fill:var(--rouge-action);stroke:var(--blanc);stroke-width:4}
 .carte text{font-family:var(--texte);font-weight:700;font-size:26px;fill:var(--noir);paint-order:stroke;stroke:var(--blanc);stroke-width:6px}
 /* Campagne en cours */
