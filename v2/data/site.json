@@ -36,7 +36,7 @@
       "id": "puits",
       "domaine": "Eau",
       "titre": "Forer des puits d'eau potable",
-      "lieu": "Bénin, Togo et Tchad",
+      "lieu": "Bénin, Togo, Tchad et Cameroun",
       "couleur": "#0E5A8A",
       "image": "puits-inauguration.jpg",
       "resume": "Un puits donne de l'eau propre à tout un village, pour des années.",
@@ -309,6 +309,61 @@
       ]
     },
     {
+      "id": "puits-cameroun",
+      "titre": "Des points d'eau pour les villages du Cameroun",
+      "projet": "puits",
+      "pays": [
+        "Cameroun"
+      ],
+      "date": null,
+      "resume": "Des points d'eau construits en sadaqa jariya au Cameroun : forage, réservoir et robinets, inaugurés avec les enfants des villages.",
+      "accueil": true,
+      "medias": [
+        {
+          "type": "photo",
+          "src": "terrain/puits-cameroun-01.jpg",
+          "alt": "Des enfants devant un nouveau point d'eau et sa banderole, au Cameroun"
+        },
+        {
+          "type": "photo",
+          "src": "terrain/puits-cameroun-02.jpg",
+          "alt": "Les enfants du village devant le réservoir et les robinets du point d'eau, au Cameroun"
+        },
+        {
+          "type": "video",
+          "src": "videos/puits-cameroun-03.mp4",
+          "apercu": "videos/puits-cameroun-03.jpg",
+          "legende": "Le point d'eau et son réservoir, avec les enfants du village",
+          "duree": 28,
+          "accueil": false
+        },
+        {
+          "type": "video",
+          "src": "videos/puits-cameroun-04.mp4",
+          "apercu": "videos/puits-cameroun-04.jpg",
+          "legende": "Les enfants aux robinets du point d'eau, au Cameroun",
+          "duree": 33,
+          "accueil": true
+        },
+        {
+          "type": "video",
+          "src": "videos/puits-cameroun-05.mp4",
+          "apercu": "videos/puits-cameroun-05.jpg",
+          "legende": "Forage d'un puits au Cameroun",
+          "duree": 53,
+          "accueil": false
+        },
+        {
+          "type": "video",
+          "src": "videos/puits-cameroun-06.mp4",
+          "apercu": "videos/puits-cameroun-06.jpg",
+          "legende": "Les habitants réunis pour l'inauguration, au Cameroun",
+          "duree": 60,
+          "accueil": false
+        }
+      ]
+    },
+    {
       "id": "colis-tchad",
       "titre": "Des vivres pour les familles au Tchad",
       "projet": "colis",
@@ -331,6 +386,24 @@
           "legende": "Remise de vivres à une famille, au Tchad",
           "duree": 57,
           "accueil": false
+        }
+      ]
+    },
+    {
+      "id": "colis-cameroun",
+      "titre": "Des vivres pour les enfants au Cameroun",
+      "projet": "colis",
+      "pays": [
+        "Cameroun"
+      ],
+      "date": null,
+      "resume": "Des boîtes de vivres remises à une famille au Cameroun.",
+      "accueil": false,
+      "medias": [
+        {
+          "type": "photo",
+          "src": "terrain/colis-cameroun-01.jpg",
+          "alt": "Un bénévole de Cœur en Action remet des boîtes de vivres à un jeune enfant, au Cameroun"
         }
       ]
     },
