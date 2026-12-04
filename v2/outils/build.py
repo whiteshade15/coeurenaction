@@ -181,7 +181,18 @@ def bloc_carte():
             if x in PAYS_GPS and x not in pays: pays.append(x)
     if not pays: return ""
     k, l0, la1 = CARTE["k"], CARTE["lon0"], CARTE["lat1"]
-    points = "".join(f'<g><circle cx="{(PAYS_GPS[x][1]-l0)*k:.0f}" cy="{(la1-PAYS_GPS[x][0])*k:.0f}" r="13"/>'
+    xy = lambda x: ((PAYS_GPS[x][1] - l0) * k, (la1 - PAYS_GPS[x][0]) * k)
+    def liaison(x, i):  # arc en pointillés depuis la Belgique (siège de l'ASBL), dévoilé par un masque animé
+        (x0, y0), (x1, y1) = xy("Belgique"), xy(x)
+        mx, my, dx, dy = (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0
+        cx, cy = mx - dy * 0.25, my + dx * 0.25
+        d = f"M{x0:.0f} {y0:.0f} Q{cx:.0f} {cy:.0f} {x1:.0f} {y1:.0f}"
+        return (f'<mask id="trace-{i}" maskUnits="userSpaceOnUse" x="0" y="0" width="{CARTE["w"]}" height="{CARTE["h"]}">'
+                f'<path class="trace" pathLength="1" d="{d}"/></mask><path class="liaison" mask="url(#trace-{i})" d="{d}"/>')
+    dist = lambda x: (PAYS_GPS[x][0] - PAYS_GPS["Belgique"][0]) ** 2 + (PAYS_GPS[x][1] - PAYS_GPS["Belgique"][1]) ** 2
+    loin = sorted((x for x in pays if x != "Belgique"), key=dist)
+    liaisons = "".join(f'<g class="liaison-pays" data-pays="{e(x)}">{liaison(x, i)}</g>' for i, x in enumerate(loin)) if "Belgique" in pays else ""
+    points = liaisons + "".join(f'<g class="point-pays" data-pays="{e(x)}"><circle cx="{(PAYS_GPS[x][1]-l0)*k:.0f}" cy="{(la1-PAYS_GPS[x][0])*k:.0f}" r="13"/>'
                      f'<text x="{(PAYS_GPS[x][1]-l0)*k + (-20 if x in ETIQUETTE_A_GAUCHE else 20):.0f}" y="{(la1-PAYS_GPS[x][0])*k+9:.0f}"'
                      f'{' text-anchor="end"' if x in ETIQUETTE_A_GAUCHE else ""}>{e(x)}</text></g>' for x in pays)
     return ('\n  <section class="bloc cadre" aria-labelledby="titre-carte"><div class="deux-col" style="align-items:center">'

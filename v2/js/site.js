@@ -94,4 +94,30 @@
       b.addEventListener("click",function(){rail.scrollBy({left:+b.dataset.rail*rail.clientWidth*.85,behavior:"smooth"});});
     });
   };
+  /* Carte « Là où nous agissons » : survol d'un pays = sa liaison avec la Belgique mise en avant */
+  document.querySelectorAll(".carte .point-pays").forEach(function(g){
+    var l=document.querySelector('.carte .liaison-pays[data-pays="'+g.getAttribute("data-pays")+'"]');
+    if(!l)return;
+    g.addEventListener("mouseenter",function(){l.classList.add("actif");});
+    g.addEventListener("mouseleave",function(){l.classList.remove("actif");});
+  });
+  /* Carte : les pointillés partent de la Belgique, chaque pays apparaît quand sa ligne l'atteint.
+     Sans JavaScript ou si l'utilisateur demande moins d'animations, tout reste visible d'emblée. */
+  var carte=document.querySelector("svg.carte");
+  if(carte&&"IntersectionObserver" in window&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){
+    var lignes=[].slice.call(carte.querySelectorAll(".liaison-pays"));
+    if(lignes.length){
+      lignes.forEach(function(l){var pt=carte.querySelector('.point-pays[data-pays="'+l.getAttribute("data-pays")+'"]');if(pt)pt.classList.add("attente");});
+      carte.classList.add("pret");
+      var vu=new IntersectionObserver(function(entrees){
+        if(!entrees[0].isIntersecting)return;
+        vu.disconnect();
+        lignes.forEach(function(l,i){
+          setTimeout(function(){l.classList.add("trace-on");},i*600);
+          setTimeout(function(){var pt=carte.querySelector('.point-pays[data-pays="'+l.getAttribute("data-pays")+'"]');if(pt)pt.classList.remove("attente");},i*600+1100);
+        });
+      },{threshold:0.35});
+      vu.observe(carte);
+    }
+  }
 })();
