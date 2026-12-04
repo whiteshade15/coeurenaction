@@ -333,6 +333,12 @@ legend{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.2rem);margin-bott
 @media (max-width:700px){.avant-apres{grid-template-columns:1fr}}
 /* Carte des pays */
 .carte{width:100%;height:auto;display:block}
+.carte .liaison{fill:none;stroke:var(--rouge-action);stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9;opacity:.85;animation:liaison-flux 1.6s linear infinite;transition:opacity .2s,stroke-width .2s}
+.carte:hover .liaison{opacity:.25}
+.carte .liaison-pays.actif .liaison{opacity:1;stroke-width:5}
+.carte .point-pays{cursor:default}
+@keyframes liaison-flux{to{stroke-dashoffset:-24}}
+@media (prefers-reduced-motion:reduce){.carte .liaison{animation:none}}
 .carte circle{fill:var(--rouge-action);stroke:var(--blanc);stroke-width:4}
 .carte text{font-family:var(--texte);font-weight:700;font-size:26px;fill:var(--noir);paint-order:stroke;stroke:var(--blanc);stroke-width:6px}
 /* Campagne en cours */

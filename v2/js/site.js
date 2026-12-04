@@ -94,4 +94,11 @@
       b.addEventListener("click",function(){rail.scrollBy({left:+b.dataset.rail*rail.clientWidth*.85,behavior:"smooth"});});
     });
   };
+  /* Carte « Là où nous agissons » : survol d'un pays = sa liaison avec la Belgique mise en avant */
+  document.querySelectorAll(".carte .point-pays").forEach(function(g){
+    var l=document.querySelector('.carte .liaison-pays[data-pays="'+g.getAttribute("data-pays")+'"]');
+    if(!l)return;
+    g.addEventListener("mouseenter",function(){l.classList.add("actif");});
+    g.addEventListener("mouseleave",function(){l.classList.remove("actif");});
+  });
 })();
