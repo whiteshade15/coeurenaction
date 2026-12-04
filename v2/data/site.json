@@ -549,5 +549,16 @@
     "projet": "colis",
     "action": "colis-maroc",
     "objectif": null
+  },
+  "infos": {
+    "_lisezmoi": "Infos publiques à fournir par l'association. Champ vide = rien n'est affiché. Remplir puis relancer python outils/build.py.",
+    "comptesLien": "",
+    "rapportActiviteLien": "",
+    "partDonsTerrain": null,
+    "partDonsTerrainSource": "",
+    "gouvernance": "",
+    "parrainagePriseEnCharge": "",
+    "parrainageNouvelles": "",
+    "parrainageZakat": ""
   }
 }
