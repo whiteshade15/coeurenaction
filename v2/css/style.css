@@ -283,7 +283,7 @@ legend{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.2rem);margin-bott
 .pied small{display:block;margin-top:2.5rem;color:#b5ada3;border-top:1px solid #333;padding-top:1.2rem}
 
 /* Bannière cookies (aucun traceur actif par défaut) */
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*:not(.carte):not(.carte *){transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* Montants en chiffres sans zéro barré (la police de texte barre le 0) */
 .montants label,.chiffres strong,.impacts strong,.recap .total dd,.resultat .grand,.iban{font-family:var(--display);font-weight:400;letter-spacing:.02em}
@@ -344,7 +344,6 @@ legend{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.2rem);margin-bott
 .carte.pret .point-pays:not(.attente){transition:opacity .45s ease-out,transform .45s ease-out}
 .carte.pret .point-pays.attente{opacity:0;transform:scale(.6)}
 @keyframes liaison-flux{to{stroke-dashoffset:-24}}
-@media (prefers-reduced-motion:reduce){.carte .liaison{animation:none}}
 .carte circle{fill:var(--rouge-action);stroke:var(--blanc);stroke-width:4}
 .carte text{font-family:var(--texte);font-weight:700;font-size:26px;fill:var(--noir);paint-order:stroke;stroke:var(--blanc);stroke-width:6px}
 /* Campagne en cours */
